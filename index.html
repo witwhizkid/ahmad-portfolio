@@ -276,15 +276,16 @@
   /* Work: a sticky scoreboard on the left, all types listed in order */
   .wk{display:grid;gap:22px;align-items:start}
   @media(min-width:900px){.wk{grid-template-columns:230px minmax(0,1fr);gap:34px}}
+  .btabs{display:grid;gap:6px}
   .board{position:sticky;top:96px;z-index:3;display:grid;gap:6px;padding:14px;border:2.5px solid var(--ink);border-radius:18px;background:#0c2614 radial-gradient(rgba(198,239,106,.09) 1px,transparent 1.4px) 0 0/7px 7px;box-shadow:0 6px 0 var(--ink)}
   .bh{margin:0 0 4px;padding:0 6px;font:700 12px/1 var(--ui);color:#8fb59a}
-  .board button{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 10px;border:0;border-radius:12px;background:transparent;color:var(--cream);text-align:left;cursor:pointer;font:inherit}
+  .board button{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:var(--cream);text-align:left;cursor:pointer;font:inherit}
   
-  .board button span{display:grid;font:700 15px/1.15 var(--ui)}.board button small{font:600 11px/1.2 var(--ui);color:#8fb59a}
+  .board button span{display:grid;gap:3px;font:700 16px/1.15 var(--ui)}.board button small{font:600 11.5px/1.25 var(--ui);color:#8fb59a}
   .board button:hover{background:rgba(198,239,106,.1)}
-  .board button[aria-current=true]{background:var(--lime);color:var(--ink)}.board button[aria-current=true] b{color:var(--ink)}.board button[aria-current=true] small{color:#2c5236}
+  .board button[aria-selected=true]{background:var(--lime);color:var(--ink)}.board button[aria-selected=true] small{color:#2c5236}
   .board button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-  @media(max-width:899px){.board{top:80px;display:flex;overflow-x:auto;padding:8px;gap:4px;scrollbar-width:none}.bh{display:none}.board button{flex:none;min-height:44px}.board button b{font-size:24px;min-width:0}.board small{display:none!important}}
+  @media(max-width:899px){.board{top:80px;padding:8px}.btabs{display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}.bh{display:none}.board button{flex:none;min-height:44px}.board button b{font-size:24px;min-width:0}.board small{display:none!important}}
   .wsec{scroll-margin-top:110px;margin-bottom:46px}
   .wh{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:0 0 16px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
   .wh span{font:400 clamp(34px,4vw,52px)/.95 var(--cond);text-transform:uppercase}
@@ -293,6 +294,35 @@
   .wk>*{min-width:0}
   .pages .wsec .posts{padding:6px 2px 18px;background:transparent;border:0;box-shadow:none;border-radius:0}
   .wsec .posts figcaption{color:#3d5546}.wsec .posts figcaption b{color:var(--forest)}
+
+  /* Experience: one ruled record sheet, no cards */
+  .sheet{position:relative;background:#fffdf6;border:2px solid var(--ink);border-top-width:8px;padding:6px clamp(18px,3.2vw,40px) 30px}
+  .xp{display:grid;gap:10px 40px;padding:32px 0;border-bottom:1.5px solid var(--ink)}
+  @media(min-width:820px){.xp{grid-template-columns:190px minmax(0,1fr)}}
+  .xp-when b{display:block;font:400 clamp(26px,2.6vw,34px)/1 var(--cond);text-transform:uppercase;color:var(--ink)}
+  .xp-when span{display:block;margin-top:8px;font:600 13px/1.35 var(--ui);color:#56705f}
+  .xp-org{margin:0;font:700 12.5px/1.3 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#386b3d}
+  .xp h3{margin:6px 0 16px;font:800 clamp(23px,2.4vw,31px)/1.12 var(--ui);letter-spacing:-.015em;color:var(--ink)}
+  .xp-do{margin:0}
+  .xp-do>div{display:grid;gap:2px 22px;padding:11px 0;border-top:1px dashed #b9c7b6}
+  @media(min-width:620px){.xp-do>div{grid-template-columns:130px minmax(0,1fr)}}
+  .xp-do dt{font:700 14px/1.5 var(--ui);color:var(--forest)}
+  .xp-do dd{margin:0;font-size:16px;line-height:1.55;color:#243b2c}
+  .xp a{color:var(--forest);font-weight:700;text-underline-offset:3px}
+  .stat{display:flex;flex-wrap:wrap;gap:14px 0;list-style:none;margin:18px 0 0;padding:0}
+  .stat li{display:grid;padding:0 22px;border-left:1.5px solid currentColor;font:600 13px/1.3 var(--ui);color:#4a6452;max-width:180px}
+  .stat li:first-child{padding-left:0;border-left:0}
+  .stat b{font:400 clamp(30px,3vw,40px)/1 var(--cond);color:var(--ink)}
+  .xp-hl{margin-top:22px;padding:20px 22px;background:var(--forest);color:var(--cream);box-shadow:inset 6px 0 0 var(--lime)}
+  .xp-hl-k{margin:0 0 6px;font:700 12px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+  .xp-hl-t{margin:0;font-size:16px;line-height:1.5;max-width:56ch}
+  .xp-hl .stat li{color:#bcd2c0;border-color:#4e7a58}.xp-hl .stat b{color:var(--lime)}
+  .xp-more{padding-top:28px}
+  .xp-more h3{margin:0 0 6px;font:400 clamp(26px,2.6vw,34px)/1 var(--cond);text-transform:uppercase;color:var(--ink)}
+  .xp-more ul{list-style:none;margin:0;padding:0}
+  .xp-more li{display:grid;gap:2px 22px;padding:12px 0;border-top:1px dashed #b9c7b6}
+  @media(min-width:820px){.xp-more li{grid-template-columns:190px 210px minmax(0,1fr);align-items:baseline}}
+  .xp-more span{font:600 13px/1.3 var(--ui);color:#56705f}.xp-more b{font-weight:800;color:var(--ink)}.xp-more em{font-style:normal;color:#3f5747}
   .fallback{display:none;position:absolute;inset:0;place-items:center;font-weight:700}
   .no-webgl .fallback{display:grid}
 </style>
@@ -370,53 +400,59 @@
   <a class="crumb" href="#">← Back to the stadium</a>
   <div class="mascot" aria-hidden="true"><p class="bub">Where I&rsquo;ve worked, newest first.</p><img src="img/mascots/ball.webp" alt="" /></div>
   <header class="sh"><h2>Experience</h2><p>Social media, KOL marketing and community programs, from Oct 2025 to now.</p></header>
-  <article class="card big">
-    <div class="num-side"><b>200+</b><span>KOLs in the database I kept for two F&amp;B brands</span><ul class="chips"><li>Instagram</li><li>TikTok</li><li>Lemon8</li></ul></div>
-    <div>
-      <p class="tag2">52 Group (Hypr Caffeine &amp; Kazuhiro)</p>
+  <div class="sheet">
+  <article class="xp">
+    <div class="xp-when"><b>Oct &ndash; Dec 2026</b><span>West Jakarta · Internship</span></div>
+    <div class="xp-main">
+      <p class="xp-org">52 Group · Hypr Caffeine &amp; Kazuhiro</p>
       <h3>Social Media &amp; Digital Marketing Intern</h3>
-      <p class="meta">West Jakarta · Oct – Dec 2026</p>
-      <ul class="list">
-        <li>Researched and sourced KOLs for two F&amp;B brands, and kept a database of 200+ general creators, food creators and local info accounts</li>
-        <li>Evaluated rate cards against each account&rsquo;s real Reels views before a deal</li>
-        <li>KPI: bring a KOL to visit an outlet once a week, backed by an SOP I drafted for the visits</li>
-        <li>Helped concept content and wrote content briefs, then worked with the design team on posts, captions and highlights</li>
-        <li>Wrote weekly marketing reports for management: KOL funnel, PICA and campaign updates</li>
-        <li>Coordinated the 11.11, Halloween and Christmas promotions with Operations, Finance and IT, and handled the TikTok GO merchant registration</li>
-      </ul>
+      <dl class="xp-do">
+        <div><dt>KOL sourcing</dt><dd>Found creators for two F&amp;B brands and kept a database of 200+ general creators, food creators and local info accounts on Instagram, TikTok and Lemon8. Before each deal I checked the rate card against the account&rsquo;s real Reels views.</dd></div>
+        <div><dt>Outlet visits</dt><dd>Weekly KPI: one KOL visit to an outlet, run with an SOP I drafted.</dd></div>
+        <div><dt>Content</dt><dd>Helped concept content and wrote briefs, then worked with the design team on posts, captions and highlights.</dd></div>
+        <div><dt>Reports</dt><dd>Weekly marketing reports for management: KOL funnel, PICA and campaign updates.</dd></div>
+        <div><dt>Campaigns</dt><dd>Coordinated the 11.11, Halloween and Christmas promotions with Operations, Finance and IT, and handled the TikTok GO merchant registration.</dd></div>
+      </dl>
+      <aside class="xp-hl">
+        <p class="xp-hl-k">Result from one collab</p>
+        <p class="xp-hl-t">A paid Reels post with a local info account, picked after I compared its rate card with its real views.</p>
+        <ul class="stat"><li><b>9,500+</b>unique viewers</li><li><b>16,000+</b>views</li><li><b>96%</b>of viewers were not followers</li></ul>
+      </aside>
     </div>
   </article>
-  <article class="card dark">
-    <div>
-      <p class="tag2">Case study · 52 Group</p>
-      <h3>Paid Reels collab with a local info account</h3>
-      <p>A paid Reels collaboration for an F&amp;B brand. Before the deal, I evaluated the account&rsquo;s rate card against the real views on its Reels.</p>
-    </div>
-    <dl class="nums"><div><dt>9,500+</dt><dd>unique viewers</dd></div><div><dt>16,000+</dt><dd>views</dd></div><div><dt>96%</dt><dd>of viewers were not followers</dd></div></dl>
-  </article>
-  <div class="two">
-    <article class="card lime">
-      <p class="tag2">Kita Bahagia · Jakarta</p>
+  <article class="xp">
+    <div class="xp-when"><b>Feb 2026 &ndash; now</b><span>Jakarta · Community</span></div>
+    <div class="xp-main">
+      <p class="xp-org">Kita Bahagia</p>
       <h3>Event Staff (Concept) &amp; Web Developer</h3>
-      <p class="meta">Feb 2026 to now</p>
-      <dl class="nums sm"><div><dt>6</dt><dd>programs designed</dd></div><div><dt>2</dt><dd>led as Project Leader</dd></div><div><dt>100+</dt><dd>participants, committee and vendors</dd></div></dl>
-      <p>I also built and run the community&rsquo;s website, <a href="#work">kitabahagia.id</a>.</p>
-    </article>
-    <article class="card">
-      <p class="tag2">Gerakan Pendidikan Berdampak · South Tangerang</p>
+      <dl class="xp-do">
+        <div><dt>Programs</dt><dd>Designed 6 community programs and led 2 of them as Project Leader, coordinating 100+ participants, committee members and vendors.</dd></div>
+        <div><dt>Website</dt><dd>Built and run the community&rsquo;s site, <a href="#work/web">kitabahagia.id</a>.</dd></div>
+      </dl>
+      <ul class="stat"><li><b>6</b>programs designed</li><li><b>2</b>led as Project Leader</li><li><b>100+</b>people coordinated</li></ul>
+    </div>
+  </article>
+  <article class="xp">
+    <div class="xp-when"><b>Apr &ndash; Sep 2026</b><span>South Tangerang · Volunteer org</span></div>
+    <div class="xp-main">
+      <p class="xp-org">Gerakan Pendidikan Berdampak</p>
       <h3>Social Media Officer</h3>
-      <p class="meta">Apr – Sep 2026</p>
-      <dl class="nums sm"><div><dt>84.4K</dt><dd>views in 30 days</dd></div><div><dt>683</dt><dd>followers</dd></div></dl>
-      <p>Planned the content calendar, wrote the captions and ran the feed: volunteer-call flyers, program-report carousels, recap reels and quote posts.</p>
-    </article>
+      <dl class="xp-do">
+        <div><dt>Feed</dt><dd>Planned the content calendar, wrote the captions and ran the feed: volunteer-call flyers, program-report carousels, recap reels and quote posts. <a href="#work/social">See the posts</a>.</dd></div>
+      </dl>
+      <ul class="stat"><li><b>84.4K</b>views in 30 days</li><li><b>683</b>followers</li></ul>
+    </div>
+  </article>
+  <div class="xp-more">
+    <h3>Also on the team</h3>
+    <ul>
+      <li><span>Mar &ndash; Jun 2026</span><b>Event Staff, POSF 2026</b><em>IPB Physics sports and arts festival · logistics and coordination on competition days</em></li>
+      <li><span>Dec 2025 &ndash; Jan 2026</span><b>Volunteer Teacher</b><em>Gerakan Mengajar Desa, Bogor · taught elementary students in a village community</em></li>
+      <li><span>Oct &ndash; Nov 2025</span><b>Mentoring Staff</b><em>Physics Gathering, Bogor · bonding activities between Class 61 and 62</em></li>
+      <li><span>2025</span><b>Volunteer</b><em>Orphanage teaching, educational trips and environmental conservation</em></li>
+    </ul>
   </div>
-  <h3 class="subh">Other experience</h3>
-  <ul class="others">
-    <li><span>Mar – Jun 2026</span><b>Event Staff</b><em>POSF 2026, IPB Physics sports and arts festival · logistics and coordination on competition days</em></li>
-    <li><span>Dec 2025 – Jan 2026</span><b>Volunteer Teacher</b><em>Gerakan Mengajar Desa, Bogor · taught elementary students in a village community</em></li>
-    <li><span>Oct – Nov 2025</span><b>Mentoring Staff</b><em>Physics Gathering, Bogor · bonding activities between Class 61 and 62</em></li>
-    <li><span>2025</span><b>Volunteer</b><em>Orphanage teaching, educational trips and environmental conservation</em></li>
-  </ul>
+  </div>
 
   <nav class="pager"><a class="prev" href="#about"><small>Previous</small>About</a><a class="next" href="#work"><small>Next</small>Work →</a></nav>
 </section>
@@ -426,9 +462,9 @@
   <div class="mascot" aria-hidden="true"><p class="bub">My work, sorted by type.</p><img src="img/mascots/clap.webp" alt="" /></div>
   <header class="sh"><h2>Work</h2><p>Sorted by type: social media, websites, video and photo.</p></header>
   <div class="wk">
-    <nav class="board" aria-label="Jump to a type of work"><p class="bh">Matchday board</p><button type="button" data-w="social"><span>Social media<small>GPB on Instagram</small></span></button><button type="button" data-w="web"><span>Websites<small>Built from design to deploy</small></span></button><button type="button" data-w="video"><span>Video<small>Edits for friends&rsquo; projects</small></span></button><button type="button" data-w="photo"><span>Photo<small>Campus photos</small></span></button></nav>
+    <div class="board"><p class="bh">Matchday board</p><div class="btabs" role="tablist" aria-label="Type of work"><button type="button" role="tab" id="wt-social" aria-controls="w-social" aria-selected="true" tabindex="0" data-w="social"><span>Social media<small>GPB feed, reels, carousels</small></span></button><button type="button" role="tab" id="wt-web" aria-controls="w-web" aria-selected="false" tabindex="-1" data-w="web"><span>Websites<small>balamfutsal.id, kitabahagia.id, this site</small></span></button><button type="button" role="tab" id="wt-video" aria-controls="w-video" aria-selected="false" tabindex="-1" data-w="video"><span>Video<small>Duta IPB and class videos</small></span></button><button type="button" role="tab" id="wt-photo" aria-controls="w-photo" aria-selected="false" tabindex="-1" data-w="photo"><span>Photo<small>Campus photos</small></span></button></div></div>
     <div class="wk-body">
-    <section class="wsec" id="w-social" aria-labelledby="wh-social"><h3 class="wh" id="wh-social"><span>Social media</span></h3>
+    <section class="wsec" id="w-social" role="tabpanel" aria-labelledby="wt-social"><h3 class="wh" id="wh-social"><span>Social media</span></h3>
     <p class="wl">Posts and reels from <a href="https://www.instagram.com/gerakanpendidikanberdampak/" target="_blank" rel="noreferrer">@gerakanpendidikanberdampak</a>, the account I ran at GPB.</p>
   <div class="posts">
     <figure><div class="ph"><video controls preload="none" playsinline poster="img/content/recap-reel-poster.webp"><source src="img/content/recap-reel.mp4" type="video/mp4" /></video></div><figcaption><b>Reel</b> Recap of a volunteer program day</figcaption></figure>
@@ -439,7 +475,7 @@
     <figure><div class="ph"><img src="img/content/profile-thumb.webp" alt="GPB Instagram profile with 683 followers" loading="lazy" /></div><figcaption><b>Account</b> 683 followers, 84.4K views in 30 days</figcaption></figure>
   </div>
     </section>
-    <section class="wsec" id="w-web" aria-labelledby="wh-web"><h3 class="wh" id="wh-web"><span>Websites</span></h3>
+    <section class="wsec" id="w-web" role="tabpanel" aria-labelledby="wt-web" hidden><h3 class="wh" id="wh-web"><span>Websites</span></h3>
     
   <article class="card big proj">
     <a class="bw" href="https://balamfutsal.id/" target="_blank" rel="noreferrer"><span class="bar"><i></i><i></i><i></i><span>balamfutsal.id</span></span><img src="img/projects/balamfutsal-web-thumb.webp" alt="Home page of balamfutsal.id" loading="lazy" /></a>
@@ -471,10 +507,10 @@
     </div>
   </article>
     </section>
-    <section class="wsec" id="w-video" aria-labelledby="wh-video"><h3 class="wh" id="wh-video"><span>Video</span></h3>
+    <section class="wsec" id="w-video" role="tabpanel" aria-labelledby="wt-video" hidden><h3 class="wh" id="wh-video"><span>Video</span></h3>
     <p class="wl">Edits I made for friends&rsquo; projects.</p><div class="vids"><article class="vcard"><div class="vm"><video controls preload="none" playsinline poster="img/projects/duta-ipb-video-poster.webp"><source src="img/projects/duta-ipb-video.mp4" type="video/mp4" /></video></div><h3>Duta IPB profile video</h3><p class="meta">Edit and subtitles · CapCut · 2025</p><p>A narrated piece for a friend&rsquo;s Duta IPB profile, under the #IPBinDiversity theme, shot around Monas, Istiqlal and Kota Tua.</p></article><article class="vcard tall"><div class="vm"><video controls preload="none" playsinline poster="img/projects/glukodiab-video-poster.webp"><source src="img/projects/glukodiab-video.mp4" type="video/mp4" /></video></div><h3>Duta IPB product video</h3><p class="meta">Edit and captions · CapCut · 2025</p><p>A vertical video for a friend&rsquo;s Duta IPB project introducing Glukodiab Drink, a sugar-free functional drink.</p></article><article class="vcard"><div class="vm"><video controls preload="none" playsinline poster="img/projects/assignment-video-poster.webp"><source src="img/projects/assignment-video.mp4" type="video/mp4" /></video></div><h3>Conversation video for a class assignment</h3><p class="meta">Edit · CapCut</p><p>A two-person conversation filmed in a meeting room for a friend&rsquo;s class assignment, edited into the final video.</p></article></div>
     </section>
-    <section class="wsec" id="w-photo" aria-labelledby="wh-photo"><h3 class="wh" id="wh-photo"><span>Photo</span></h3>
+    <section class="wsec" id="w-photo" role="tabpanel" aria-labelledby="wt-photo" hidden><h3 class="wh" id="wh-photo"><span>Photo</span></h3>
     <p class="wl">Two photos of the IPB campus I edited in Picsart and entered in a photo competition in 2026.</p>
     <div class="photos"><figure><img src="img/projects/photo-edit-1.webp" alt="IPB logo monument on a wet plaza under tall trees, edited in moody tones" loading="lazy" /><figcaption>Moody and rain-soaked</figcaption></figure><figure><img src="img/projects/photo-edit-2.webp" alt="Museum and Gallery of IPB Future under a bright sky, edited with warm colours" loading="lazy" /><figcaption>Warm and bright</figcaption></figure>
     </section>
@@ -600,15 +636,28 @@ const dummy = new THREE.Object3D(), tmpC = new THREE.Color();
 const SHIRTS = [0x144724, 0x386b3d, 0xc6ef6a, 0xffffff, 0x1f5a30, 0xeef2ea];
 const SKIN = [0xf1c8a0, 0xd9a47a, 0xb9825a, 0x8d5a3b];
 // tall north stand: 14 shallow rows, one fan per card
-const T = { cols: 64, rows: 14, pitch: .31, rise: .26, run: .38, z0: -7.55 };
+const T = { cols: 120, rows: 28, pitch: .165, rise: .13, run: .19, z0: -7.55 };
 const tifoW = T.cols * T.pitch;
 for (let r = 0; r < T.rows; r++) {
   const row = rbox(tifoW + .6, T.rise + .04, T.run + .02, .05, mat(r % 2 ? 0x1f5a30 : 0x17492a));
   row.position.set(0, .13 + r * T.rise, T.z0 - r * T.run); row.castShadow = false; world.add(row);
 }
 const backWall = rbox(tifoW + .8, 1, .3, .1, mat(0xeef2ea)); backWall.position.set(0, T.rows * T.rise + .35, T.z0 - T.rows * T.run - .05); world.add(backWall);
+// printed banner on the front rail: always readable
+const banner = (() => {
+  const c = document.createElement("canvas"); c.width = 4096; c.height = 128; const g = c.getContext("2d");
+  g.fillStyle = "#0f3a1d"; g.fillRect(0, 0, 4096, 128); g.fillStyle = "#c6ef6a"; g.fillRect(0, 0, 4096, 8); g.fillRect(0, 120, 4096, 8);
+  g.textBaseline = "middle"; g.font = "88px Anton, Impact, sans-serif";
+  const parts = [["AHMAD FAJRI", "#c6ef6a"], ["  ★  ", "#ffd34d"], ["SOCIAL MEDIA & EVENTS", "#ffffff"], ["  ★  ", "#ffd34d"], ["OPEN TO WORK", "#c6ef6a"], ["  ★  ", "#ffd34d"]];
+  const total = parts.reduce((w, [t]) => w + g.measureText(t).width, 0); let x = (4096 - total * 1.62) / 2;
+  for (let k = 0; k < 2; k++) parts.forEach(([t, col]) => { if (x > 4096) return; g.fillStyle = col; g.fillText(t, x, 68); x += g.measureText(t).width; });
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  const geo = new THREE.PlaneGeometry(tifoW + .2, .62, 60, 2), m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tx, toneMapped: false, side: THREE.DoubleSide }));
+  m.position.set(0, .42, T.z0 + T.run / 2 + .04); m.userData.base = geo.attributes.position.array.slice(); world.add(m); return m;
+})();
+function updateBanner(t) { const a = banner.geometry.attributes.position, b = banner.userData.base; for (let i = 0; i < a.count; i++) a.array[i * 3 + 2] = Math.sin(b[i * 3] * 1.3 + t * 2) * .035; a.needsUpdate = true; }
 const fans = []; // {x,y,z,col,row,ph}
-for (let r = 0; r < T.rows; r++) for (let c = 0; c < T.cols; c++) fans.push({ x: (c - (T.cols - 1) / 2) * T.pitch, y: .26 + r * T.rise, z: T.z0 - r * T.run, c, r, ph: Math.random() * 6.28, side: 0 });
+for (let r = 0; r < T.rows; r++) for (let c = 0; c < T.cols; c++) fans.push({ x: (c - (T.cols - 1) / 2) * T.pitch, y: .2 + r * T.rise, z: T.z0 - r * T.run, c, r, ph: Math.random() * 6.28, side: 0, s: .55 });
 // side stands get fans too (4 tiers each, built like stand())
 [[-11.6, -1], [11.6, 1]].forEach(([sx, sg]) => { for (let i = 0; i < 4; i++) for (let k = 0; k < 34; k++) { const along = -5.3 + k * .32, out = i * .85; fans.push({ x: sx + sg * out, y: .625 + i * .5, z: along * -sg, c: k, r: i, ph: Math.random() * 6.28, side: sg }); } });
 const body = new THREE.InstancedMesh(new THREE.BoxGeometry(.2, .24, .14), mat(0xffffff), fans.length);
@@ -618,9 +667,10 @@ body.castShadow = head.castShadow = false; body.frustumCulled = head.frustumCull
 let cheer = .25; // 0 calm .. 1 goal celebration
 function updateFans(t) {
   fans.forEach((f, i) => {
+    if (f.side === 0 && f.hide === 1 && f.done) return;
     const hop = Math.max(0, Math.sin(t * (3 + cheer * 5) + f.ph)) * (.03 + cheer * .16), hid = f.hide || 0;
-    dummy.position.set(f.x, f.y + .12 + hop, f.z); dummy.rotation.set(0, f.side ? -f.side * Math.PI / 2 : 0, 0); dummy.scale.setScalar(Math.max(1 - hid, .001)); dummy.updateMatrix(); body.setMatrixAt(i, dummy.matrix);
-    dummy.position.y += .21; dummy.updateMatrix(); head.setMatrixAt(i, dummy.matrix);
+    dummy.position.set(f.x, f.y + .12 * (f.s || 1) + hop * (f.s || 1), f.z); dummy.rotation.set(0, f.side ? -f.side * Math.PI / 2 : 0, 0); dummy.scale.setScalar(Math.max((1 - hid) * (f.s || 1), .001)); if (hid === 1) f.done = true; dummy.updateMatrix(); body.setMatrixAt(i, dummy.matrix);
+    dummy.position.y += .21 * (f.s || 1); dummy.updateMatrix(); head.setMatrixAt(i, dummy.matrix);
   });
   body.instanceMatrix.needsUpdate = head.instanceMatrix.needsUpdate = true;
 }
@@ -628,31 +678,38 @@ function updateFans(t) {
 const slope = Math.atan2(T.rise, T.run), cardH = Math.hypot(T.rise, T.run);
 const cards = new THREE.InstancedMesh(new THREE.PlaneGeometry(T.pitch * .96, cardH * .96), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }), T.cols * T.rows);
 cards.castShadow = false; cards.frustumCulled = false; world.add(cards);
-function bitmap(text, fg, bg) {
-  const c = document.createElement("canvas"); c.width = T.cols; c.height = T.rows; const g = c.getContext("2d");
-  g.fillStyle = "#000"; g.fillRect(0, 0, T.cols, T.rows); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
-  let size = T.rows * 1.05; g.font = `${size}px Anton, Impact, sans-serif`;
-  while (g.measureText(text).width > T.cols - 3 && size > 6) { size -= .5; g.font = `${size}px Anton, Impact, sans-serif`; }
-  g.fillText(text, T.cols / 2, T.rows / 2 + .6);
-  const d = g.getImageData(0, 0, T.cols, T.rows).data, out = [];
-  for (let r = 0; r < T.rows; r++) for (let col = 0; col < T.cols; col++) { const on = d[((T.rows - 1 - r) * T.cols + col) * 4] > 110; out.push(on ? fg : bg); }
+function bitmap(lines, fg, bg) {
+  const S = 4, W = T.cols * S, H = T.rows * S, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+  const lh = H / lines.length; let size = lh * 1.12;
+  const fit = () => { g.font = `${size}px Anton, Impact, sans-serif`; return Math.max(...lines.map((l) => g.measureText(l).width)); };
+  while (fit() > W - 6 * S && size > 8) size -= 1;
+  g.font = `${size}px Anton, Impact, sans-serif`;
+  lines.forEach((l, k) => { const sx = Math.min((W * .8) / g.measureText(l).width, 2.1); g.save(); g.translate(W / 2, lh * (k + .5) + size * .04); g.scale(Math.max(sx, 1), 1); g.fillText(l, 0, 0); g.restore(); });
+  const d = g.getImageData(0, 0, W, H).data, out = [];
+  for (let r = 0; r < T.rows; r++) for (let col = 0; col < T.cols; col++) {
+    let sum = 0; for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) sum += d[(((T.rows - 1 - r) * S + yy) * W + col * S + xx) * 4];
+    out.push(sum / (S * S) > 110 ? fg : bg);
+  }
   return out;
 }
 const MSGS = [];
 document.fonts.load("40px Anton").catch(() => {}).then(() => {
-  MSGS.push(bitmap("AHMAD FAJRI", 0xc6ef6a, 0x144724), bitmap("OPEN TO WORK", 0x0f3a1d, 0xc6ef6a));
+  MSGS.push(bitmap(["AHMAD", "FAJRI"], 0xc6ef6a, 0x144724), bitmap(["OPEN", "TO WORK"], 0x0f3a1d, 0xc6ef6a));
 });
 const tifo = { shown: -1, next: 0, t0: 0, up: 0 }; // up: 0 cards down, 1 cards up
 function updateCards(t) {
   if (!MSGS.length) return;
+  if (tifo.settled === tifo.t0) return;
+  const spanC = T.cols * .012 + T.rows * .014 + .4; if (t - tifo.t0 > spanC + .1) tifo.settled = tifo.t0;
   for (let i = 0; i < T.cols * T.rows; i++) {
     const f = fans[i];
-    const d = f.c * .022 + f.r * .02;             // wave from left to right, bottom to top
+    const d = f.c * .012 + f.r * .014;            // wave from left to right, bottom to top
     const k = Math.min(Math.max((t - tifo.t0 - d) / .35, 0), 1);
     let sy, col;
     if (tifo.shown < 0) { sy = k; col = MSGS[tifo.next][i]; f.hide = k; }   // first raise
     else { sy = Math.abs(1 - 2 * k); col = (k < .5 ? MSGS[tifo.shown] : MSGS[tifo.next])[i]; } // flip
-    dummy.position.set(f.x, f.y + .5 + .06 * (1 - sy), f.z + .02); dummy.rotation.set(-(Math.PI / 2 - slope), 0, 0); dummy.scale.set(1, Math.max(sy, .001), 1); dummy.updateMatrix();
+    dummy.position.set(f.x, f.y + .3 + .04 * (1 - sy), f.z + .01); dummy.rotation.set(-(Math.PI / 2 - slope), 0, 0); dummy.scale.set(1, Math.max(sy, .001), 1); dummy.updateMatrix();
     cards.setMatrixAt(i, dummy.matrix); cards.setColorAt(i, tmpC.set(col));
   }
   cards.instanceMatrix.needsUpdate = true; cards.instanceColor.needsUpdate = true;
@@ -682,14 +739,14 @@ function updateFlashes(t) {
 }
 // confetti
 const CONF = mobile ? 140 : 320, confetti = new THREE.InstancedMesh(new THREE.PlaneGeometry(.13, .08), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), CONF);
-const confData = Array.from({ length: CONF }, (_, i) => ({ x: (Math.random() - .5) * 24, y: Math.random() * 10, z: (Math.random() - .5) * 18, vy: .5 + Math.random() * .6, r: Math.random() * 6, vr: 2 + Math.random() * 4 }));
+const confData = Array.from({ length: CONF }, (_, i) => ({ x: (Math.random() - .5) * 24, y: Math.random() * 10, z: -6 + Math.random() * 14, vy: .5 + Math.random() * .6, r: Math.random() * 6, vr: 2 + Math.random() * 4 }));
 confData.forEach((c, i) => confetti.setColorAt(i, tmpC.set([0xc6ef6a, 0xffffff, 0xffd34d, 0xff6b57, 0x8fd0ff][i % 5])));
 confetti.frustumCulled = false; world.add(confetti);
 let confOn = 0;
 function updateConfetti(dt) {
   confData.forEach((c, i) => {
     c.y -= c.vy * dt * (1 + cheer); c.r += c.vr * dt; c.x += Math.sin(c.r) * dt * .3;
-    if (c.y < .2) { c.y = 9 + Math.random() * 3; c.x = (Math.random() - .5) * 24; c.z = (Math.random() - .5) * 18; }
+    if (c.y < .2) { c.y = 9 + Math.random() * 3; c.x = (Math.random() - .5) * 24; c.z = -6 + Math.random() * 14; }
     dummy.position.set(c.x, c.y, c.z); dummy.rotation.set(c.r, c.r * .7, 0); dummy.scale.setScalar(confOn); dummy.updateMatrix(); confetti.setMatrixAt(i, dummy.matrix);
   });
   confetti.instanceMatrix.needsUpdate = true;
@@ -881,17 +938,18 @@ function setCurrent(id) {
 function showPage(id) {
   document.querySelectorAll(".page").forEach((pg) => pg.classList.toggle("on", pg.dataset.page === id));
   pagesEl.classList.toggle("on", !!id); document.documentElement.classList.toggle("locked", !!id);
-  pagesEl.scrollTop = 0; setCurrent(id); if (id === "work") spy();
+  pagesEl.scrollTop = 0; setCurrent(id); if (id === "work") tabFromHash();
   document.title = id ? `${NAMES[id]} · Ahmad Fajri` : "Ahmad Fajri";
   if (!id || reduce) return;
   const pg = pagesEl.querySelector(".page.on");
-  [...pg.querySelectorAll(".crumb,.sh,.card,.subh,.others li,.posts figure,.edits figure,.pager,.contact > *")].filter((el) => el.getBoundingClientRect().top < innerHeight * 1.2)
+  [...pg.querySelectorAll(".crumb,.sh,.card,.xp,.xp-more li,.subh,.others li,.posts figure,.edits figure,.pager,.contact > *")].filter((el) => el.getBoundingClientRect().top < innerHeight * 1.2)
     .forEach((el, i) => el.animate([{ opacity: 0, transform: "translateY(46px) rotate(1deg)" }, { opacity: 1, transform: "none" }], { duration: 620, delay: 120 + Math.min(i, 8) * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
 }
 function toPitch() { scrollTo(0, track.offsetHeight - innerHeight); onScroll(); }
+function pageOf(hash) { const k = hash.slice(1).split("/")[0]; return NAMES[k] ? k : ""; }
 async function route() {
   if (busy) return; busy = true;
-  const h = location.hash.slice(1), next = NAMES[h] ? h : "";
+  const next = pageOf(location.hash);
   if (next !== cur) {
     if (!cur) { toPitch(); if (!reduce) { showAll = true; flyTo(next); await wait(700); } await wipeIn(NAMES[next]); showPage(next); await wipeOut(); }
     else if (next) {
@@ -903,25 +961,25 @@ async function route() {
     cur = next;
   }
   busy = false;
-  if ((NAMES[location.hash.slice(1)] ? location.hash.slice(1) : "") !== cur) route();
+  if (pageOf(location.hash) !== cur) route(); else if (cur === "work") tabFromHash();
 }
-// Work board: jump to a section and highlight the one in view
-const bBtns = [...document.querySelectorAll(".board button")];
-bBtns.forEach((b) => b.addEventListener("click", () => { const el = document.getElementById("w-" + b.dataset.w); pagesEl.scrollTo({ top: el.getBoundingClientRect().top + pagesEl.scrollTop - (innerWidth < 800 ? 150 : 100), behavior: reduce ? "auto" : "smooth" }); }));
-function spy() { let on = bBtns[0]; bBtns.forEach((b) => { if (document.getElementById("w-" + b.dataset.w).getBoundingClientRect().top < innerHeight * .45) on = b; }); bBtns.forEach((b) => b.setAttribute("aria-current", String(b === on))); }
-pagesEl.addEventListener("scroll", spy, { passive: true });
-// Work tabs
-const tabs = [...document.querySelectorAll('[role=tab]')];
-function pickTab(t) { tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
-  if (!reduce) document.getElementById(t.getAttribute("aria-controls")).animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }); }
-tabs.forEach((t, i) => { t.addEventListener("click", () => pickTab(t)); t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pickTab(n); n.focus(); } }); });
+// Work board: each button shows one type; #work/<type> opens it directly
+const tabs = [...document.querySelectorAll('.btabs [role=tab]')];
+function pickTab(t, anim = true, push = true) {
+  tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+  if (push) history.replaceState(null, "", "#work/" + t.dataset.w);
+  if (anim && !reduce) document.getElementById(t.getAttribute("aria-controls")).animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" });
+  if (innerWidth < 900) t.scrollIntoView({ block: "nearest", inline: "center", behavior: reduce ? "auto" : "smooth" });
+}
+function tabFromHash() { const sub = location.hash.split("/")[1]; const t = tabs.find((x) => x.dataset.w === sub) || tabs[0]; pickTab(t, false, false); }
+tabs.forEach((t, i) => { t.addEventListener("click", () => pickTab(t)); t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; pickTab(n); n.focus(); } }); });
 addEventListener("hashchange", route); addEventListener("popstate", route);
 // "Back to the stadium" links return to the pitch view with the objects, not the top of the page
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href="#"]'); if (!a || !cur) return;
   e.preventDefault(); history.pushState(null, "", location.pathname + location.search); route();
 });
-if (NAMES[location.hash.slice(1)]) { cur = location.hash.slice(1); toPitch(); p = 1; showPage(cur); if (!reduce) { showAll = true; flyTo(cur, 1); } }
+if (pageOf(location.hash)) { cur = pageOf(location.hash); toPitch(); p = 1; showPage(cur); if (!reduce) { showAll = true; flyTo(cur, 1); } }
 
 const clock = new THREE.Clock();
 let lastT = 0; const intro = { lights: reduce ? 9 : 0 };
@@ -984,13 +1042,13 @@ function frame() {
   if (MSGS.length) {
     cards.count = T.cols * T.rows;
     if (tifo.t0 > 0 || reduce) {
-      const span = T.cols * .022 + T.rows * .02 + .4;
-      if (reduce) { tifo.shown = 0; tifo.next = 0; tifo.t0 = -99; fans.forEach((f, i) => { if (i < T.cols * T.rows) f.hide = 1; }); updateFans(0); }
+      const span = T.cols * .012 + T.rows * .014 + .4;
+      if (reduce) { tifo.shown = 0; tifo.next = 0; tifo.t0 = -99; tifo.settled = null; fans.forEach((f, i) => { if (i < T.cols * T.rows) f.hide = 1; }); updateFans(0); }
       else if (t - tifo.t0 > span + 3.2) { tifo.shown = tifo.next; tifo.next = (tifo.next + 1) % MSGS.length; tifo.t0 = t; }
       updateCards(t);
     } else cards.count = 0;
   }
-  if (!reduce) { updateFans(t); updateFlashes(t); updateFlags(t); updateBursts(dt); updateConfetti(dt); confOn = Math.max(confOn, 0); }
+  if (!reduce) { updateBanner(t); updateFans(t); updateFlashes(t); updateFlags(t); updateBursts(dt); updateConfetti(dt); confOn = Math.max(confOn, 0); }
   updateSmoke(t, reduce ? 0 : dt, lit >= 1 && !reduce);
   if (cheer > .35) cheer = Math.max(.35, cheer - dt * .05);
   placeLabels(); placeSay();
