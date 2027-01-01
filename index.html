@@ -37,6 +37,7 @@
   /* The hero is a tall scroll track; the 3D scene stays pinned while the camera flies in */
   .track{position:relative;height:260vh}
   .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(#8fd0ff 0%,#cdeaff 55%,#fbf7ec 100%)}
+  .stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#07160d;opacity:calc(var(--dim,0) * .72);transition:opacity .4s}
   canvas#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
   [data-pal=night] .cloud{display:none}
   [data-pal=night] .tag{color:#eef2ea}
@@ -49,7 +50,7 @@
   .cloud{position:absolute;z-index:0;width:240px;height:70px;border-radius:999px;background:#fff;filter:blur(1px);opacity:.9;box-shadow:60px -20px 0 10px #fff,130px 0 0 0 #fff}
   .c1{top:12%;left:6%}.c2{top:20%;right:14%;scale:.7}.c3{top:8%;left:52%;scale:.5}
 
-  .title{position:absolute;z-index:3;left:50%;top:15%;translate:-50% 0;width:min(1000px,92%);text-align:center;pointer-events:none;transition:opacity .2s,translate .2s}
+  .title{position:absolute;z-index:3;left:50%;top:auto;bottom:74px;translate:-50% 0;width:min(1000px,92%);text-align:center;pointer-events:none;transition:opacity .2s,translate .2s}
   .kicker{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--sun);font:700 13px/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;rotate:-2deg;box-shadow:0 8px 16px -8px rgba(16,40,26,.4)}
   .name{margin-top:14px;font:400 clamp(70px,14vw,190px)/.85 var(--cond);text-transform:uppercase;color:#fff;letter-spacing:.005em;
     -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 8px 0 var(--ink),0 18px 30px rgba(16,40,26,.25)}
@@ -68,6 +69,7 @@
   .goal{position:absolute;z-index:5;left:50%;top:40%;translate:-50% -50%;font:400 clamp(80px,16vw,200px)/1 var(--cond);color:var(--sun);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:0 10px 0 var(--ink);opacity:0;scale:.4;pointer-events:none;transition:opacity .25s,scale .45s cubic-bezier(.34,1.8,.64,1)}
   .goal.on{opacity:1;scale:1}
 
+  @media(max-width:799px){.title{bottom:128px}}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   /* Sections below the 3D hero: chunky sticker cards in the brand greens */
   html{scroll-padding-top:90px}
@@ -180,13 +182,18 @@
   @media(max-width:799px){.hint{bottom:76px}.pages .sec{padding-bottom:96px}.pager{grid-template-columns:1fr}}
 
   /* Pages live inside the stadium: transparent overlay, content column on the left, mascot on the right */
-  .pages{background:transparent}
-  .pages.on::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(251,247,236,.6),rgba(251,247,236,.15) 60%,transparent 75%)}
+  .pages{background:#f3f7ea}
+  .pages.on::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' fill='none' stroke='%23144724' stroke-opacity='.11' stroke-width='3'><rect x='40' y='40' width='1120' height='720' rx='6'/><path d='M600 40v720'/><circle cx='600' cy='400' r='110'/><circle cx='600' cy='400' r='5' fill='%23144724' fill-opacity='.11'/><rect x='40' y='210' width='190' height='380'/><rect x='40' y='320' width='70' height='160'/><path d='M230 330a95 95 0 0 1 0 140'/><rect x='970' y='210' width='190' height='380'/><rect x='1090' y='320' width='70' height='160'/><path d='M970 330a95 95 0 0 0 0 140'/></svg>") center/min(1500px,160vw) auto no-repeat,repeating-linear-gradient(90deg,rgba(20,71,36,.035) 0 110px,transparent 110px 220px)}
   .pages .sec,.pages .sec.band,.pages .sec.band2,.page[data-page=experience],.page[data-page=contact]{background:transparent}
-  @media(min-width:800px){.pages .sec,.pages .sec.band,.pages .sec.band2{padding-right:calc(max(16px,50% - 600px) + 34%);padding-left:max(16px,calc(50% - 600px))}
-    .pages .card.big,.pages .card.dark:not(.ipb){grid-template-columns:1fr!important}.pages .card.big.proj .bw{order:0!important}
-    .pages .bento{grid-template-columns:repeat(4,1fr)}.pages .bento .ipb{grid-column:span 4;grid-row:auto}.pages .bento>:nth-child(n+2){grid-column:span 2}}
-  @media(max-width:799px){.pages .sec{padding-top:48svh}}
+  .page{position:relative}
+  .mascot{position:absolute;z-index:2;top:92px;right:max(16px,calc(50% - 560px));display:flex;align-items:flex-start;gap:8px;pointer-events:none}
+  .mascot img,.mst img{width:clamp(92px,11vw,150px);height:auto;rotate:6deg;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 12px rgba(16,40,26,.25));animation:bob 3.2s ease-in-out infinite}
+  .mascot .bub{order:-1;margin-top:8px;max-width:190px;padding:10px 14px;border:2.5px solid var(--ink);border-radius:18px 18px 4px 18px;background:#fff;font:700 14px/1.3 var(--ui);box-shadow:0 4px 0 var(--ink)}
+  @keyframes bob{50%{translate:0 -8px}}
+  @media(prefers-reduced-motion:reduce){.mascot img,.mst img{animation:none}}
+  @media(max-width:799px){.mascot{top:100px}.mascot .bub{display:none}.mascot img{width:84px}}
+  .mst{display:grid;place-items:center;width:132px;height:132px}
+  .ccard .mascot{position:absolute;top:-34px;right:-10px}.ccard{position:relative}
   .pages .sh{display:grid;justify-items:start;gap:10px}
   .pages .sh p{margin:0;padding:12px 18px;border:2px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink)}
   .pages .band .sh p a{color:var(--forest)}
@@ -265,6 +272,27 @@
   .photos img{display:block;width:100%;border-radius:6px}
   .photos figcaption{padding:10px 2px 12px;font:italic 400 22px/1 "Instrument Serif",serif;text-align:center}
   .contact .ccard{margin:0;max-width:none}
+
+  /* Work: a sticky scoreboard on the left, all types listed in order */
+  .wk{display:grid;gap:22px;align-items:start}
+  @media(min-width:900px){.wk{grid-template-columns:230px minmax(0,1fr);gap:34px}}
+  .board{position:sticky;top:96px;z-index:3;display:grid;gap:6px;padding:14px;border:2.5px solid var(--ink);border-radius:18px;background:#0c2614 radial-gradient(rgba(198,239,106,.09) 1px,transparent 1.4px) 0 0/7px 7px;box-shadow:0 6px 0 var(--ink)}
+  .bh{margin:0 0 4px;padding:0 6px;font:700 12px/1 var(--ui);color:#8fb59a}
+  .board button{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 10px;border:0;border-radius:12px;background:transparent;color:var(--cream);text-align:left;cursor:pointer;font:inherit}
+  
+  .board button span{display:grid;font:700 15px/1.15 var(--ui)}.board button small{font:600 11px/1.2 var(--ui);color:#8fb59a}
+  .board button:hover{background:rgba(198,239,106,.1)}
+  .board button[aria-current=true]{background:var(--lime);color:var(--ink)}.board button[aria-current=true] b{color:var(--ink)}.board button[aria-current=true] small{color:#2c5236}
+  .board button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  @media(max-width:899px){.board{top:80px;display:flex;overflow-x:auto;padding:8px;gap:4px;scrollbar-width:none}.bh{display:none}.board button{flex:none;min-height:44px}.board button b{font-size:24px;min-width:0}.board small{display:none!important}}
+  .wsec{scroll-margin-top:110px;margin-bottom:46px}
+  .wh{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:0 0 16px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+  .wh span{font:400 clamp(34px,4vw,52px)/.95 var(--cond);text-transform:uppercase}
+  .wh i{font:700 13px/1 var(--ui);font-style:normal;padding:6px 10px;border-radius:999px;background:var(--ink);color:var(--lime)}
+  .wl{margin:0 0 14px;font-weight:600;color:#3d5546}.wl a{color:var(--forest)}
+  .wk>*{min-width:0}
+  .pages .wsec .posts{padding:6px 2px 18px;background:transparent;border:0;box-shadow:none;border-radius:0}
+  .wsec .posts figcaption{color:#3d5546}.wsec .posts figcaption b{color:var(--forest)}
   .fallback{display:none;position:absolute;inset:0;place-items:center;font-weight:700}
   .no-webgl .fallback{display:grid}
 </style>
@@ -282,7 +310,7 @@
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="title" id="title">
       <span class="kicker">Social Media &amp; Events · open to work</span>
-      <h1 class="name"><span>Ahmad</span> <span>Fajri</span></h1>
+      <h1 class="sr-only">Ahmad Fajri</h1>
       <p class="tag">KOL marketing and social media for F&amp;B brands, and <em>community events</em>.</p>
     </div>
     <a class="label" data-k="pad" href="#about">About<small>Skills, tools and education</small></a>
@@ -308,6 +336,7 @@
         <li class="st burst"><b>200+</b>KOLs in my database</li>
         <li class="st circle"><b>84.4K</b>views in 30 days</li>
         <li class="st blob"><b>6</b>community programs</li>
+        <li class="mst" aria-hidden="true"><img src="img/mascots/pad.webp" alt="" /></li>
       </ul>
     </div>
   </div>
@@ -339,6 +368,7 @@
 
 <section class="page sec" data-page="experience" aria-label="Experience">
   <a class="crumb" href="#">← Back to the stadium</a>
+  <div class="mascot" aria-hidden="true"><p class="bub">Where I&rsquo;ve worked, newest first.</p><img src="img/mascots/ball.webp" alt="" /></div>
   <header class="sh"><h2>Experience</h2><p>Social media, KOL marketing and community programs, from Oct 2025 to now.</p></header>
   <article class="card big">
     <div class="num-side"><b>200+</b><span>KOLs in the database I kept for two F&amp;B brands</span><ul class="chips"><li>Instagram</li><li>TikTok</li><li>Lemon8</li></ul></div>
@@ -393,14 +423,13 @@
 
 <section class="page sec work" data-page="work" aria-label="Work">
   <a class="crumb" href="#">← Back to the stadium</a>
+  <div class="mascot" aria-hidden="true"><p class="bub">My work, sorted by type.</p><img src="img/mascots/clap.webp" alt="" /></div>
   <header class="sh"><h2>Work</h2><p>Sorted by type: social media, websites, video and photo.</p></header>
-  <div class="tabbar" role="tablist" aria-label="Type of work">
-    <button type="button" role="tab" id="t-social" aria-controls="w-social" aria-selected="true" class="tb forest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg>Social media</button>
-    <button type="button" role="tab" id="t-web" aria-controls="w-web" aria-selected="false" class="tb lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>Websites</button>
-    <button type="button" role="tab" id="t-video" aria-controls="w-video" aria-selected="false" class="tb sun"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>Video</button>
-    <button type="button" role="tab" id="t-photo" aria-controls="w-photo" aria-selected="false" class="tb coral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h4l2-3h5l2 3h4v11h-17z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo</button>
-  </div>
-  <div class="panel forest" role="tabpanel" id="w-social" aria-labelledby="t-social"><p class="pl">Posts and reels from <a href="https://www.instagram.com/gerakanpendidikanberdampak/" target="_blank" rel="noreferrer">@gerakanpendidikanberdampak</a>, the account I ran at GPB.</p>
+  <div class="wk">
+    <nav class="board" aria-label="Jump to a type of work"><p class="bh">Matchday board</p><button type="button" data-w="social"><span>Social media<small>GPB on Instagram</small></span></button><button type="button" data-w="web"><span>Websites<small>Built from design to deploy</small></span></button><button type="button" data-w="video"><span>Video<small>Edits for friends&rsquo; projects</small></span></button><button type="button" data-w="photo"><span>Photo<small>Campus photos</small></span></button></nav>
+    <div class="wk-body">
+    <section class="wsec" id="w-social" aria-labelledby="wh-social"><h3 class="wh" id="wh-social"><span>Social media</span></h3>
+    <p class="wl">Posts and reels from <a href="https://www.instagram.com/gerakanpendidikanberdampak/" target="_blank" rel="noreferrer">@gerakanpendidikanberdampak</a>, the account I ran at GPB.</p>
   <div class="posts">
     <figure><div class="ph"><video controls preload="none" playsinline poster="img/content/recap-reel-poster.webp"><source src="img/content/recap-reel.mp4" type="video/mp4" /></video></div><figcaption><b>Reel</b> Recap of a volunteer program day</figcaption></figure>
     <figure><div class="ph"><img src="img/content/volunteer-call-thumb.webp" alt="Volunteer-call flyer for GPB Batch 3" loading="lazy" /></div><figcaption><b>Flyer</b> Volunteer call for Batch 3</figcaption></figure>
@@ -408,8 +437,10 @@
     <figure><div class="ph"><img src="img/content/soft-news-thumb.webp" alt="Quote post inviting support for children's growth" loading="lazy" /></div><figcaption><b>Quote post</b> Support for children&rsquo;s growth</figcaption></figure>
     <figure><div class="ph"><img src="img/content/feed-grid-thumb.webp" alt="GPB Instagram feed grid" loading="lazy" /></div><figcaption><b>Feed</b> Reels up to 1.8K views each</figcaption></figure>
     <figure><div class="ph"><img src="img/content/profile-thumb.webp" alt="GPB Instagram profile with 683 followers" loading="lazy" /></div><figcaption><b>Account</b> 683 followers, 84.4K views in 30 days</figcaption></figure>
-  </div></div>
-  <div class="panel lime" role="tabpanel" id="w-web" aria-labelledby="t-web" hidden>
+  </div>
+    </section>
+    <section class="wsec" id="w-web" aria-labelledby="wh-web"><h3 class="wh" id="wh-web"><span>Websites</span></h3>
+    
   <article class="card big proj">
     <a class="bw" href="https://balamfutsal.id/" target="_blank" rel="noreferrer"><span class="bar"><i></i><i></i><i></i><span>balamfutsal.id</span></span><img src="img/projects/balamfutsal-web-thumb.webp" alt="Home page of balamfutsal.id" loading="lazy" /></a>
     <div>
@@ -429,16 +460,32 @@
       <p>The website for Kita Bahagia. Visitors browse the programs, check the schedule and sign up as volunteers. The concept and design are mine.</p>
       <dl class="nums sm"><div><dt>20</dt><dd>pages</dd></div><div><dt>QRIS</dt><dd>payments</dd></div><div><dt>Auto</dt><dd>certificates and check-in</dd></div></dl>
     </div>
-  </article></div>
-  <div class="panel sun" role="tabpanel" id="w-video" aria-labelledby="t-video" hidden><p class="pl">Edits I made for friends&rsquo; projects.</p><div class="vids"><article class="vcard"><div class="vm"><video controls preload="none" playsinline poster="img/projects/duta-ipb-video-poster.webp"><source src="img/projects/duta-ipb-video.mp4" type="video/mp4" /></video></div><h3>Duta IPB profile video</h3><p class="meta">Edit and subtitles · CapCut · 2025</p><p>A narrated piece for a friend&rsquo;s Duta IPB profile, under the #IPBinDiversity theme, shot around Monas, Istiqlal and Kota Tua.</p></article><article class="vcard tall"><div class="vm"><video controls preload="none" playsinline poster="img/projects/glukodiab-video-poster.webp"><source src="img/projects/glukodiab-video.mp4" type="video/mp4" /></video></div><h3>Duta IPB product video</h3><p class="meta">Edit and captions · CapCut · 2025</p><p>A vertical video for a friend&rsquo;s Duta IPB project introducing Glukodiab Drink, a sugar-free functional drink.</p></article><article class="vcard"><div class="vm"><video controls preload="none" playsinline poster="img/projects/assignment-video-poster.webp"><source src="img/projects/assignment-video.mp4" type="video/mp4" /></video></div><h3>Conversation video for a class assignment</h3><p class="meta">Edit · CapCut</p><p>A two-person conversation filmed in a meeting room for a friend&rsquo;s class assignment, edited into the final video.</p></article></div></div>
-  <div class="panel coral" role="tabpanel" id="w-photo" aria-labelledby="t-photo" hidden><p class="pl">Two photos of the IPB campus I edited in Picsart and entered in a photo competition in 2026.</p>
-    <div class="photos"><figure><img src="img/projects/photo-edit-1.webp" alt="IPB logo monument on a wet plaza under tall trees, edited in moody tones" loading="lazy" /><figcaption>Moody and rain-soaked</figcaption></figure><figure><img src="img/projects/photo-edit-2.webp" alt="Museum and Gallery of IPB Future under a bright sky, edited with warm colours" loading="lazy" /><figcaption>Warm and bright</figcaption></figure></div></div>
-  <nav class="pager"><a class="prev" href="#experience"><small>Previous</small>Experience</a><a class="next" href="#contact"><small>Next</small>Contact →</a></nav>
-</section>
+  </article>
+  <article class="card big proj">
+    <a class="bw" href="https://ahmadfajriportfolio.vercel.app/" target="_blank" rel="noreferrer"><span class="bar"><i></i><i></i><i></i><span>ahmadfajriportfolio.vercel.app</span></span><img src="img/projects/portfolio-web-thumb.webp" alt="Home page of this portfolio: a 3D miniature stadium with a crowd card display" loading="lazy" /></a>
+    <div>
+      <p class="tag2">Personal project</p>
+      <h3>This portfolio</h3>
+      <p>The site you are on. The home page is a 3D miniature stadium: the floodlights switch on, the crowd flips cards to spell my name, and each mascot on the pitch opens a page.</p>
+      <ul class="chips"><li>Three.js</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Vercel</li></ul>
+    </div>
+  </article>
+    </section>
+    <section class="wsec" id="w-video" aria-labelledby="wh-video"><h3 class="wh" id="wh-video"><span>Video</span></h3>
+    <p class="wl">Edits I made for friends&rsquo; projects.</p><div class="vids"><article class="vcard"><div class="vm"><video controls preload="none" playsinline poster="img/projects/duta-ipb-video-poster.webp"><source src="img/projects/duta-ipb-video.mp4" type="video/mp4" /></video></div><h3>Duta IPB profile video</h3><p class="meta">Edit and subtitles · CapCut · 2025</p><p>A narrated piece for a friend&rsquo;s Duta IPB profile, under the #IPBinDiversity theme, shot around Monas, Istiqlal and Kota Tua.</p></article><article class="vcard tall"><div class="vm"><video controls preload="none" playsinline poster="img/projects/glukodiab-video-poster.webp"><source src="img/projects/glukodiab-video.mp4" type="video/mp4" /></video></div><h3>Duta IPB product video</h3><p class="meta">Edit and captions · CapCut · 2025</p><p>A vertical video for a friend&rsquo;s Duta IPB project introducing Glukodiab Drink, a sugar-free functional drink.</p></article><article class="vcard"><div class="vm"><video controls preload="none" playsinline poster="img/projects/assignment-video-poster.webp"><source src="img/projects/assignment-video.mp4" type="video/mp4" /></video></div><h3>Conversation video for a class assignment</h3><p class="meta">Edit · CapCut</p><p>A two-person conversation filmed in a meeting room for a friend&rsquo;s class assignment, edited into the final video.</p></article></div>
+    </section>
+    <section class="wsec" id="w-photo" aria-labelledby="wh-photo"><h3 class="wh" id="wh-photo"><span>Photo</span></h3>
+    <p class="wl">Two photos of the IPB campus I edited in Picsart and entered in a photo competition in 2026.</p>
+    <div class="photos"><figure><img src="img/projects/photo-edit-1.webp" alt="IPB logo monument on a wet plaza under tall trees, edited in moody tones" loading="lazy" /><figcaption>Moody and rain-soaked</figcaption></figure><figure><img src="img/projects/photo-edit-2.webp" alt="Museum and Gallery of IPB Future under a bright sky, edited with warm colours" loading="lazy" /><figcaption>Warm and bright</figcaption></figure>
+    </section>
+    </div>
+  </div>
+  </section>
 
 <section class="page sec contact" data-page="contact" aria-label="Contact">
   <a class="crumb" href="#">← Back to the stadium</a>
   <div class="card ccard">
+  <div class="mascot" aria-hidden="true"><img src="img/mascots/phones.webp" alt="" /></div>
   <h2>Let&rsquo;s work together</h2>
   <p>Open to Social Media and Event roles, available now, full-time on-site. Email or WhatsApp reaches me fastest.</p>
   <p class="mail">ahmadfajri2211@gmail.com</p>
@@ -516,17 +563,20 @@ function stand(len, side) {
   for (let x = -len / 2 + 1; x <= len / 2 - 1; x += len / 3 - .6) { const post = mesh(new THREE.CylinderGeometry(.08, .08, 1.5), mat(0xdfe6ea)); post.position.set(x, 2.6, 3.0); g.add(post); }
   return g;
 }
-const sN = stand(20, 0); sN.position.set(0, 0, -7.9); sN.rotation.y = Math.PI; world.add(sN);
 // open front like a diorama: no stand on the camera side
 const sW = stand(12, 2); sW.position.set(-11.6, 0, 0); sW.rotation.y = -Math.PI / 2; world.add(sW);
 const sE = stand(12, 3); sE.position.set(11.6, 0, 0); sE.rotation.y = Math.PI / 2; world.add(sE);
 
+// soft round texture for glows, smoke and flashes
+const glowTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.35, "rgba(255,255,255,.55)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const lampMats = [], lampGlows = [];
 // floodlight towers at the corners
 [[-13, -9.5], [13, -9.5], [-13, 9.5], [13, 9.5]].forEach(([x, z]) => {
   const t = new THREE.Group();
   const pole = mesh(new THREE.CylinderGeometry(.14, .2, 6.5, 12), mat(0xe9eef0)); pole.position.y = 3.25; t.add(pole);
   const head = rbox(1.8, 1, .3, .12, mat(0x1c2b22)); head.position.y = 6.8; t.add(head);
-  for (let i = -1; i <= 1; i++) for (let j = 0; j < 2; j++) { const b = new THREE.Mesh(new THREE.CircleGeometry(.18, 16), new THREE.MeshBasicMaterial({ color: 0xfffbe0 })); b.position.set(i * .5, 6.6 + j * .4, .16); t.add(b); }
+  const bm = new THREE.MeshBasicMaterial({ color: 0x3a4540 }); lampMats.push(bm); for (let i = -1; i <= 1; i++) for (let j = 0; j < 2; j++) { const b = new THREE.Mesh(new THREE.CircleGeometry(.18, 16), bm); b.position.set(i * .5, 6.6 + j * .4, .16); t.add(b); }
+  const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xfff6cc, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); gl.scale.setScalar(5.5); gl.position.set(0, 6.8, .4); t.add(gl); lampGlows.push(gl);
   if (palKey === "night") { const L = new THREE.SpotLight(0xf4f8ff, 160, 40, .55, .6, 1.2); L.position.set(0, 6.8, 0); L.target.position.set(-x * .8, 0, -z * .8); t.add(L, L.target); }
   t.position.set(x, 0, z); t.lookAt(0, 0, 0); t.rotation.x = 0; world.add(t);
 });
@@ -542,20 +592,139 @@ function goal(x) {
 }
 world.add(goal(-10.3), goal(10.3));
 
-// scoreboard with the name
-const board = (() => {
-  const c = document.createElement("canvas"); c.width = 1024; c.height = 256; const g = c.getContext("2d");
-  g.fillStyle = "#10281a"; g.fillRect(0, 0, 1024, 256);
-  g.fillStyle = "#c6ef6a"; g.font = "bold 120px Anton, Impact, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("AHMAD FAJRI", 512, 112);
-  g.fillStyle = "#ffd34d"; g.font = "bold 40px sans-serif"; g.fillText("SOCIAL MEDIA & EVENTS  ·  OPEN TO WORK", 512, 210);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  const grp = new THREE.Group();
-  const frame = rbox(6.4, 1.8, .3, .15, mat(0xffffff)); grp.add(frame);
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.5), new THREE.MeshBasicMaterial({ map: t })); face.position.z = .16; grp.add(face);
-  const legL = mesh(new THREE.CylinderGeometry(.1, .1, 2.6), mat(0xdfe6ea)); legL.position.set(-2.4, -2, 0); const legR = legL.clone(); legR.position.x = 2.4; grp.add(legL, legR);
-  grp.position.set(0, 5.6, -11.2); return grp;
-})();
-world.add(board);
+// (the name now appears as a crowd card display on the north stand)
+
+// ---- Matchday crowd ----
+const mobile = innerWidth < 700;
+const dummy = new THREE.Object3D(), tmpC = new THREE.Color();
+const SHIRTS = [0x144724, 0x386b3d, 0xc6ef6a, 0xffffff, 0x1f5a30, 0xeef2ea];
+const SKIN = [0xf1c8a0, 0xd9a47a, 0xb9825a, 0x8d5a3b];
+// tall north stand: 14 shallow rows, one fan per card
+const T = { cols: 64, rows: 14, pitch: .31, rise: .26, run: .38, z0: -7.55 };
+const tifoW = T.cols * T.pitch;
+for (let r = 0; r < T.rows; r++) {
+  const row = rbox(tifoW + .6, T.rise + .04, T.run + .02, .05, mat(r % 2 ? 0x1f5a30 : 0x17492a));
+  row.position.set(0, .13 + r * T.rise, T.z0 - r * T.run); row.castShadow = false; world.add(row);
+}
+const backWall = rbox(tifoW + .8, 1, .3, .1, mat(0xeef2ea)); backWall.position.set(0, T.rows * T.rise + .35, T.z0 - T.rows * T.run - .05); world.add(backWall);
+const fans = []; // {x,y,z,col,row,ph}
+for (let r = 0; r < T.rows; r++) for (let c = 0; c < T.cols; c++) fans.push({ x: (c - (T.cols - 1) / 2) * T.pitch, y: .26 + r * T.rise, z: T.z0 - r * T.run, c, r, ph: Math.random() * 6.28, side: 0 });
+// side stands get fans too (4 tiers each, built like stand())
+[[-11.6, -1], [11.6, 1]].forEach(([sx, sg]) => { for (let i = 0; i < 4; i++) for (let k = 0; k < 34; k++) { const along = -5.3 + k * .32, out = i * .85; fans.push({ x: sx + sg * out, y: .625 + i * .5, z: along * -sg, c: k, r: i, ph: Math.random() * 6.28, side: sg }); } });
+const body = new THREE.InstancedMesh(new THREE.BoxGeometry(.2, .24, .14), mat(0xffffff), fans.length);
+const head = new THREE.InstancedMesh(new THREE.SphereGeometry(.085, 10, 8), mat(0xffffff), fans.length);
+fans.forEach((f, i) => { body.setColorAt(i, tmpC.set(SHIRTS[(i * 7 + f.r) % SHIRTS.length])); head.setColorAt(i, tmpC.set(SKIN[(i * 3) % SKIN.length])); });
+body.castShadow = head.castShadow = false; body.frustumCulled = head.frustumCulled = false; world.add(body, head);
+let cheer = .25; // 0 calm .. 1 goal celebration
+function updateFans(t) {
+  fans.forEach((f, i) => {
+    const hop = Math.max(0, Math.sin(t * (3 + cheer * 5) + f.ph)) * (.03 + cheer * .16), hid = f.hide || 0;
+    dummy.position.set(f.x, f.y + .12 + hop, f.z); dummy.rotation.set(0, f.side ? -f.side * Math.PI / 2 : 0, 0); dummy.scale.setScalar(Math.max(1 - hid, .001)); dummy.updateMatrix(); body.setMatrixAt(i, dummy.matrix);
+    dummy.position.y += .21; dummy.updateMatrix(); head.setMatrixAt(i, dummy.matrix);
+  });
+  body.instanceMatrix.needsUpdate = head.instanceMatrix.needsUpdate = true;
+}
+// the card display: one card per north-stand fan, lying on the slope so the cards join into one picture
+const slope = Math.atan2(T.rise, T.run), cardH = Math.hypot(T.rise, T.run);
+const cards = new THREE.InstancedMesh(new THREE.PlaneGeometry(T.pitch * .96, cardH * .96), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false }), T.cols * T.rows);
+cards.castShadow = false; cards.frustumCulled = false; world.add(cards);
+function bitmap(text, fg, bg) {
+  const c = document.createElement("canvas"); c.width = T.cols; c.height = T.rows; const g = c.getContext("2d");
+  g.fillStyle = "#000"; g.fillRect(0, 0, T.cols, T.rows); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+  let size = T.rows * 1.05; g.font = `${size}px Anton, Impact, sans-serif`;
+  while (g.measureText(text).width > T.cols - 3 && size > 6) { size -= .5; g.font = `${size}px Anton, Impact, sans-serif`; }
+  g.fillText(text, T.cols / 2, T.rows / 2 + .6);
+  const d = g.getImageData(0, 0, T.cols, T.rows).data, out = [];
+  for (let r = 0; r < T.rows; r++) for (let col = 0; col < T.cols; col++) { const on = d[((T.rows - 1 - r) * T.cols + col) * 4] > 110; out.push(on ? fg : bg); }
+  return out;
+}
+const MSGS = [];
+document.fonts.load("40px Anton").catch(() => {}).then(() => {
+  MSGS.push(bitmap("AHMAD FAJRI", 0xc6ef6a, 0x144724), bitmap("OPEN TO WORK", 0x0f3a1d, 0xc6ef6a));
+});
+const tifo = { shown: -1, next: 0, t0: 0, up: 0 }; // up: 0 cards down, 1 cards up
+function updateCards(t) {
+  if (!MSGS.length) return;
+  for (let i = 0; i < T.cols * T.rows; i++) {
+    const f = fans[i];
+    const d = f.c * .022 + f.r * .02;             // wave from left to right, bottom to top
+    const k = Math.min(Math.max((t - tifo.t0 - d) / .35, 0), 1);
+    let sy, col;
+    if (tifo.shown < 0) { sy = k; col = MSGS[tifo.next][i]; f.hide = k; }   // first raise
+    else { sy = Math.abs(1 - 2 * k); col = (k < .5 ? MSGS[tifo.shown] : MSGS[tifo.next])[i]; } // flip
+    dummy.position.set(f.x, f.y + .5 + .06 * (1 - sy), f.z + .02); dummy.rotation.set(-(Math.PI / 2 - slope), 0, 0); dummy.scale.set(1, Math.max(sy, .001), 1); dummy.updateMatrix();
+    cards.setMatrixAt(i, dummy.matrix); cards.setColorAt(i, tmpC.set(col));
+  }
+  cards.instanceMatrix.needsUpdate = true; cards.instanceColor.needsUpdate = true;
+}
+cards.count = 0;
+// green flares in the corners of the north stand
+const smoke = [];
+[[-tifoW / 2 - .2, -1], [tifoW / 2 + .2, 1]].forEach(([fx]) => {
+  const n = mobile ? 14 : 26;
+  for (let i = 0; i < n; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: i % 3 ? 0xc6ef6a : 0x7fd16a, transparent: true, opacity: 0, depthWrite: false })); sp.userData = { fx, life: i / n }; world.add(sp); smoke.push(sp); }
+  const fl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xeaff9a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); fl.position.set(fx, 2.4, -11.2); fl.scale.setScalar(1.2); fl.userData.flare = true; world.add(fl); smoke.push(fl);
+});
+function updateSmoke(t, dt, on) {
+  smoke.forEach((sp) => {
+    if (sp.userData.flare) { sp.material.opacity = on ? .7 + Math.sin(t * 40) * .2 : 0; return; }
+    const u = sp.userData; u.life = (u.life + dt * .16) % 1;
+    sp.position.set(u.fx + Math.sin(u.life * 6 + u.fx) * .5 * u.life, 2.4 + u.life * 5.5, -11.2 + u.life * 1.5);
+    sp.scale.setScalar(.6 + u.life * 3.4); sp.material.opacity = on ? Math.sin(u.life * Math.PI) * .42 : 0;
+  });
+}
+// phone camera flashes in the crowd
+const flashes = Array.from({ length: mobile ? 6 : 12 }, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); sp.scale.setScalar(.7); sp.userData.t = -1; world.add(sp); return sp; });
+function updateFlashes(t) {
+  flashes.forEach((sp) => { const u = sp.userData;
+    if (t > u.t + .12) { if (Math.random() < .012 + cheer * .05) { const f = fans[T.cols * T.rows + Math.floor(Math.random() * (fans.length - T.cols * T.rows))]; sp.position.set(f.x, f.y + .55, f.z); u.t = t; } sp.material.opacity = 0; }
+    else sp.material.opacity = 1 - (t - u.t) / .12; });
+}
+// confetti
+const CONF = mobile ? 140 : 320, confetti = new THREE.InstancedMesh(new THREE.PlaneGeometry(.13, .08), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), CONF);
+const confData = Array.from({ length: CONF }, (_, i) => ({ x: (Math.random() - .5) * 24, y: Math.random() * 10, z: (Math.random() - .5) * 18, vy: .5 + Math.random() * .6, r: Math.random() * 6, vr: 2 + Math.random() * 4 }));
+confData.forEach((c, i) => confetti.setColorAt(i, tmpC.set([0xc6ef6a, 0xffffff, 0xffd34d, 0xff6b57, 0x8fd0ff][i % 5])));
+confetti.frustumCulled = false; world.add(confetti);
+let confOn = 0;
+function updateConfetti(dt) {
+  confData.forEach((c, i) => {
+    c.y -= c.vy * dt * (1 + cheer); c.r += c.vr * dt; c.x += Math.sin(c.r) * dt * .3;
+    if (c.y < .2) { c.y = 9 + Math.random() * 3; c.x = (Math.random() - .5) * 24; c.z = (Math.random() - .5) * 18; }
+    dummy.position.set(c.x, c.y, c.z); dummy.rotation.set(c.r, c.r * .7, 0); dummy.scale.setScalar(confOn); dummy.updateMatrix(); confetti.setMatrixAt(i, dummy.matrix);
+  });
+  confetti.instanceMatrix.needsUpdate = true;
+}
+// waving flags on the side stands
+const flags = [];
+[[-12.8, 1], [12.8, -1]].forEach(([x]) => [-4, 0, 4].forEach((z, j) => {
+  const geo = new THREE.PlaneGeometry(1.1, .65, 10, 4), fl = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: [0xc6ef6a, 0x144724, 0xffffff][j], side: THREE.DoubleSide, roughness: .7 }));
+  const pole = mesh(new THREE.CylinderGeometry(.03, .03, 1.6), mat(0xe9eef0)); pole.position.set(x, 3.2, z); world.add(pole);
+  fl.position.set(x, 3.65, z + .55); fl.rotation.y = Math.PI / 2; fl.userData.base = geo.attributes.position.array.slice(); world.add(fl); flags.push(fl);
+}));
+function updateFlags(t) {
+  flags.forEach((fl, j) => { const a = fl.geometry.attributes.position, b = fl.userData.base;
+    for (let i = 0; i < a.count; i++) { const x = b[i * 3] + .55; a.array[i * 3 + 2] = Math.sin(x * 4 - t * 6 + j) * .12 * x; }
+    a.needsUpdate = true; fl.geometry.computeVertexNormals(); });
+}
+// fireworks after a goal
+const bursts = [];
+function firework(x, y, z, color) {
+  const n = 90, g = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), vel = [];
+  for (let i = 0; i < n; i++) { const th = Math.random() * 6.28, ph = Math.acos(2 * Math.random() - 1), sp = 2.5 + Math.random() * 1.5; vel.push([Math.sin(ph) * Math.cos(th) * sp, Math.cos(ph) * sp, Math.sin(ph) * Math.sin(th) * sp]); pos.set([x, y, z], i * 3); }
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color, size: .28, map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  pts.userData = { vel, t: 0, o: [x, y, z] }; world.add(pts); bursts.push(pts);
+}
+function updateBursts(dt) {
+  for (let j = bursts.length - 1; j >= 0; j--) { const b = bursts[j], u = b.userData; u.t += dt; const a = b.geometry.attributes.position;
+    u.vel.forEach((v, i) => { a.array[i * 3] = u.o[0] + v[0] * u.t; a.array[i * 3 + 1] = u.o[1] + v[1] * u.t - 1.6 * u.t * u.t; a.array[i * 3 + 2] = u.o[2] + v[2] * u.t; });
+    a.needsUpdate = true; b.material.opacity = Math.max(0, 1 - u.t / 1.6);
+    if (u.t > 1.6) { world.remove(b); b.geometry.dispose(); bursts.splice(j, 1); } }
+}
+function celebrate() {
+  cheer = 1; confOn = 1; setTimeout(() => { cheer = .35; }, 3500);
+  [[-6, 9, -6, 0xc6ef6a], [0, 10.5, -8, 0xffd34d], [6, 9, -6, 0xffffff], [-2, 11, -4, 0xff6b57]].forEach(([x, y, z, c], i) => setTimeout(() => firework(x, y, z, c), i * 280));
+}
 
 // ---- The four hobby objects ----
 const props = {};
@@ -625,14 +794,14 @@ function cheek(x, y, z) { const c = new THREE.Mesh(new THREE.CircleGeometry(.07,
 const spots = { pad: [-5.6, 1.1, 2.6], ball: [-1.4, .65, 1.4], clap: [2.6, 1.2, -2.2], phones: [6, 1.1, 2.4] };
 Object.entries(props).forEach(([k, o]) => { o.position.set(...spots[k]); o.userData.base = spots[k][1]; world.add(o); });
 props.pad.rotation.set(.35, .4, 0); props.clap.rotation.y = -.35; props.phones.rotation.y = .5; props.ball.rotation.y = .2;
-Object.values(props).forEach((o) => { o.userData.ry = o.rotation.y; });
+Object.values(props).forEach((o) => { o.userData.ry = o.rotation.y; o.userData.rx = o.rotation.x; });
 
 // soft round shadows under floating props
 Object.values(props).forEach((o) => { const s = new THREE.Mesh(new THREE.CircleGeometry(.7, 32), new THREE.MeshBasicMaterial({ color: 0x10281a, transparent: true, opacity: .18 })); s.rotation.x = -Math.PI / 2; s.position.set(o.position.x, .21, o.position.z); o.userData.shadow = s; world.add(s); });
 
 // ---- Camera path driven by scroll ----
 const track = document.querySelector(".track"), title = document.getElementById("title"), hint = document.getElementById("hint");
-const from = { pos: new THREE.Vector3(0, 46, 24), look: new THREE.Vector3(0, 0, 0) };
+const from = { pos: new THREE.Vector3(0, 4.6, 13), look: new THREE.Vector3(0, 2.3, -9.6) };
 const to = { pos: new THREE.Vector3(0, 10.5, 20), look: new THREE.Vector3(0, 2.4, -.5) };
 let p = reduce ? 1 : 0, pTarget = p;
 const ease = (t) => 1 - Math.pow(1 - t, 3);
@@ -643,7 +812,10 @@ let narrow = null;
 function layoutProps(n) { if (n === narrow) return; narrow = n;
   Object.entries(props).forEach(([k, o]) => { const [x, y, z] = spots[k]; const nx = n ? x * .42 : x, nz = n ? z * .8 + (k === "pad" || k === "phones" ? 1.2 : 0) : z;
     o.position.x = nx; o.position.z = nz; o.userData.home = [nx, y, nz]; o.userData.shadow.position.set(nx, .21, nz); }); }
-function resize() { const w = stage.clientWidth, h = stage.clientHeight; layoutProps(w < 700); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 700 ? 48 : 34; camera.updateProjectionMatrix(); }
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; layoutProps(w < 700); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 700 ? 48 : 34; camera.updateProjectionMatrix();
+  // frame the whole card display at the start, whatever the screen shape
+  const need = (tifoW / 2 + .8) / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect), dist = Math.max(22.6, need);
+  from.pos.set(0, 2.3 + dist * .3, -9.6 + dist * .96); }
 addEventListener("resize", resize); resize();
 
 // labels follow objects
@@ -683,13 +855,13 @@ function flyTo(id, dur = 950) {
   const w = new THREE.Vector3();
   if (KEY[id]) props[KEY[id]].getWorldPosition(w); else w.set(0, 1, 1.6);
   const mob = innerWidth < 800;
-  const off = KEY[id] ? new THREE.Vector3(0, 1.7, mob ? 8.4 : 7.4) : new THREE.Vector3(0, 6, 15.5);
-  shiftTo = mob ? { x: 0, y: .17 } : { x: -.29, y: -.04 };
+  const off = new THREE.Vector3(0, 1.2, mob ? 4.4 : 3.6);
+  shiftTo = { x: 0, y: 0 };
   cam = { t0: performance.now() - (dur === 1 ? 5 : 0), dur, fromPos: camera.position.clone(), fromLook: curLook.clone(), toPos: w.clone().add(off), toLook: w, key: KEY[id], off };
   parked = id;
 }
 const sayEl = document.getElementById("say");
-function placeSay() {
+function placeSay() { sayEl.classList.remove("on"); return;
   const on = !!cur && parked && cam && !cam.toPath && performance.now() - cam.t0 > cam.dur;
   sayEl.classList.toggle("on", !!on); if (!on) return;
   if (sayEl.dataset.p !== parked) { sayEl.textContent = SAY[parked]; sayEl.dataset.p = parked; }
@@ -709,7 +881,7 @@ function setCurrent(id) {
 function showPage(id) {
   document.querySelectorAll(".page").forEach((pg) => pg.classList.toggle("on", pg.dataset.page === id));
   pagesEl.classList.toggle("on", !!id); document.documentElement.classList.toggle("locked", !!id);
-  pagesEl.scrollTop = 0; setCurrent(id);
+  pagesEl.scrollTop = 0; setCurrent(id); if (id === "work") spy();
   document.title = id ? `${NAMES[id]} · Ahmad Fajri` : "Ahmad Fajri";
   if (!id || reduce) return;
   const pg = pagesEl.querySelector(".page.on");
@@ -722,13 +894,22 @@ async function route() {
   const h = location.hash.slice(1), next = NAMES[h] ? h : "";
   if (next !== cur) {
     if (!cur) { toPitch(); if (!reduce) { showAll = true; flyTo(next); await wait(700); } await wipeIn(NAMES[next]); showPage(next); await wipeOut(); }
-    else if (next) { await wipeIn(NAMES[next]); showPage(next); if (!reduce) flyTo(next, 1); await wipeOut(); }
+    else if (next) {
+      const old = pagesEl.querySelector(".page.on");
+      if (!reduce) await old.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(-70px)" }], { duration: 280, easing: "cubic-bezier(.6,0,.9,.4)", fill: "forwards" }).finished;
+      showPage(next); old.getAnimations().forEach((a) => a.cancel());
+    }
     else { await wipeIn("Stadium"); showPage(""); scrollTo(0, track.offsetHeight - innerHeight); onScroll(); if (!reduce) flyBack(); await wipeOut(); showAll = false; }
     cur = next;
   }
   busy = false;
   if ((NAMES[location.hash.slice(1)] ? location.hash.slice(1) : "") !== cur) route();
 }
+// Work board: jump to a section and highlight the one in view
+const bBtns = [...document.querySelectorAll(".board button")];
+bBtns.forEach((b) => b.addEventListener("click", () => { const el = document.getElementById("w-" + b.dataset.w); pagesEl.scrollTo({ top: el.getBoundingClientRect().top + pagesEl.scrollTop - (innerWidth < 800 ? 150 : 100), behavior: reduce ? "auto" : "smooth" }); }));
+function spy() { let on = bBtns[0]; bBtns.forEach((b) => { if (document.getElementById("w-" + b.dataset.w).getBoundingClientRect().top < innerHeight * .45) on = b; }); bBtns.forEach((b) => b.setAttribute("aria-current", String(b === on))); }
+pagesEl.addEventListener("scroll", spy, { passive: true });
 // Work tabs
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function pickTab(t) { tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
@@ -743,7 +924,15 @@ document.addEventListener("click", (e) => {
 if (NAMES[location.hash.slice(1)]) { cur = location.hash.slice(1); toPitch(); p = 1; showPage(cur); if (!reduce) { showAll = true; flyTo(cur, 1); } }
 
 const clock = new THREE.Clock();
+let lastT = 0; const intro = { lights: reduce ? 9 : 0 };
+// intro: floodlights switch on one by one, then the crowd raises its cards
+if (reduce) { tifo.t0 = -99; } else {
+  [0, 1, 2, 3].forEach((i) => setTimeout(() => { intro.lights = i + 1; }, 700 + i * 420));
+  setTimeout(() => { tifo.t0 = clock.getElapsedTime(); }, 2700); setTimeout(() => { confOn = 1; }, 4300);
+}
 function frame() {
+  { const tt = clock.elapsedTime; }
+  if (cur && !busy) { requestAnimationFrame(frame); return; } // a 2D page covers the stadium
   const t = clock.getElapsedTime();
   p += (pTarget - p) * (reduce ? 1 : .08);
   const e = ease(p);
@@ -760,7 +949,7 @@ function frame() {
   curLook.copy(look); camera.lookAt(look);
   const want = cam && !cam.toPath ? 1 : 0; shift += (want - shift) * (reduce ? 1 : .06);
   if (shift > .001) { const W = stage.clientWidth, H = stage.clientHeight; camera.setViewOffset(W, H, shiftTo.x * W * shift, shiftTo.y * H * shift, W, H); } else camera.clearViewOffset();
-  world.rotation.y = (1 - e) * .9;
+  world.rotation.y = 0;
   title.style.opacity = String(Math.max(1 - p * 1.6, 0)); title.style.translate = `-50% ${-p * 120}px`;
   hint.style.opacity = p > .05 ? "0" : "1";
   stage.classList.toggle("show", p > .7 && !cam);
@@ -769,7 +958,9 @@ function frame() {
     const pop = showAll ? 1 : Math.min(Math.max((p - .45 - i * .08) / .2, 0), 1);
     const s = reduce ? 1 : 1 - Math.pow(1 - pop, 3) * 0 + 0; o.scale.setScalar(Math.max(.001, reduce ? 1 : (pop < 1 ? pop * (1 + .3 * Math.sin(pop * Math.PI)) : 1)));
     if (k !== "ball" || !kick) o.position.y = o.userData.base + (reduce ? 0 : Math.sin(t * 1.6 + i) * .15);
-    if (!(k === "ball" && kick)) o.rotation.y = o.userData.ry + (reduce ? 0 : Math.sin(t * .7 + i * 1.7) * .3);
+    const up = cur && parked && KEY[parked] === k;
+    if (!(k === "ball" && kick)) o.rotation.y += ((up ? 0 : o.userData.ry + (reduce ? 0 : Math.sin(t * .7 + i * 1.7) * .3)) - o.rotation.y) * .08;
+    o.rotation.x += ((up ? o.userData.rx - .85 : o.userData.rx) - o.rotation.x) * .08;
     o.userData.shadow.scale.setScalar(Math.max(.001, o.scale.x));
   });
   props.clap.userData.stick.rotation.z = .22 + (reduce ? 0 : Math.max(0, Math.sin(t * 3)) * .25);
@@ -779,15 +970,34 @@ function frame() {
     props.ball.position.set(kick.from.x + (-9.6 - kick.from.x) * k, kick.from.y + Math.sin(k * Math.PI) * 2.4, kick.from.z * (1 - k));
     props.ball.rotation.z += .3; if (k === 1) props.ball.rotation.z = 0;
     props.ball.userData.shadow.position.set(props.ball.position.x, .21, props.ball.position.z);
-    if (k === 1) { goalEl.classList.add("on"); setTimeout(() => goalEl.classList.remove("on"), 1300);
+    if (k === 1) { celebrate(); goalEl.classList.add("on"); setTimeout(() => goalEl.classList.remove("on"), 1300);
       setTimeout(() => { const hm = props.ball.userData.home; props.ball.position.set(...hm); props.ball.userData.shadow.position.set(hm[0], .21, hm[2]); }, 1400); kick = null; }
   }
   const bl = (t % 4.2) < .12 ? .12 : 1; eyes.forEach((e) => { e.scale.y = reduce ? 1 : bl; });
+  const dt = Math.min(t - lastT, .05); lastT = t;
+  // lights
+  lampMats.forEach((m, i) => m.color.set(i < intro.lights ? 0xfffbe0 : 0x3a4540));
+  lampGlows.forEach((g, i) => { g.material.opacity = i < intro.lights ? .75 + Math.sin(t * 3 + i) * .05 : 0; });
+  const lit = Math.min(intro.lights / 4, 1); renderer.toneMappingExposure += ((.3 + lit * (C.exp - .3)) - renderer.toneMappingExposure) * (reduce ? 1 : .09);
+  stage.style.setProperty("--dim", String(1 - lit));
+  // card display: raise, then cycle the messages
+  if (MSGS.length) {
+    cards.count = T.cols * T.rows;
+    if (tifo.t0 > 0 || reduce) {
+      const span = T.cols * .022 + T.rows * .02 + .4;
+      if (reduce) { tifo.shown = 0; tifo.next = 0; tifo.t0 = -99; fans.forEach((f, i) => { if (i < T.cols * T.rows) f.hide = 1; }); updateFans(0); }
+      else if (t - tifo.t0 > span + 3.2) { tifo.shown = tifo.next; tifo.next = (tifo.next + 1) % MSGS.length; tifo.t0 = t; }
+      updateCards(t);
+    } else cards.count = 0;
+  }
+  if (!reduce) { updateFans(t); updateFlashes(t); updateFlags(t); updateBursts(dt); updateConfetti(dt); confOn = Math.max(confOn, 0); }
+  updateSmoke(t, reduce ? 0 : dt, lit >= 1 && !reduce);
+  if (cheer > .35) cheer = Math.max(.35, cheer - dt * .05);
   placeLabels(); placeSay();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-onScroll(); frame();
+updateFans(0); onScroll(); frame();
 </script>
 </body>
 </html>
