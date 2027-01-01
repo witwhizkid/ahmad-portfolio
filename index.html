@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Schibsted+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@1&family=Schibsted+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
 <script>if(matchMedia("(prefers-reduced-motion: no-preference)").matches)document.documentElement.classList.add("motion")</script>
 <style>
   /* Layout: one 1040px column. The hero splits text and photo; every other section stacks. */
@@ -162,8 +162,8 @@
     .motion .g3{transition:translate 1.8s cubic-bezier(.2,.7,.2,1)}
     .motion .sec-title[data-reveal]{opacity:1;transform:none}
     .motion .tw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
-    .motion .tw > span{display:inline-block;transform:translateY(115%) rotate(7deg);transform-origin:0 100%;transition:transform .85s cubic-bezier(.34,1.35,.64,1) calc(var(--wi) * .07s)}
-    .motion .sec-title.in .tw > span{transform:none}
+    .motion .tw > *{display:inline-block;transform:translateY(115%) rotate(7deg);transform-origin:0 100%;transition:transform .85s cubic-bezier(.34,1.35,.64,1) calc(var(--wi) * .07s)}
+    .motion .sec-title.in .tw > *{transform:none}
     .motion .sample[data-reveal] .sample-media,.motion .clip[data-reveal] .clip-media,.motion .project[data-reveal] .project-shot,.motion .g-item[data-reveal] .g-tile{clip-path:inset(100% 0 0 0 round 4px);transition:clip-path 1s cubic-bezier(.65,0,.15,1) calc(var(--d,0s) + .12s)}
     .motion .sample.in .sample-media,.motion .clip.in .clip-media,.motion .project.in .project-shot,.motion .g-item.in .g-tile{clip-path:inset(0 0 0 0 round 4px)}
     .motion .g-item[data-reveal]{transform:translateY(40px) rotate(var(--rot,0deg))}
@@ -177,6 +177,73 @@
   @keyframes statpop{50%{transform:scale(1.12)}}
   @keyframes wave{50%{transform:translateY(-.2em)}}
   .stat dt{transform-origin:0 70%}
+
+  /* Editorial mockup: serif accents, numbered sections, more air, a dark case-study panel */
+  main{counter-reset:sec}
+  main > section{counter-increment:sec}
+  @media(min-width:640px){main > section{padding-block:120px}}
+  .sec-title{font-size:clamp(34px,5.4vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1.02;max-width:16ch}
+  .sec-title::before{content:counter(sec,decimal-leading-zero) " —";display:block;margin-bottom:18px;font:600 13px/1 var(--body);letter-spacing:.08em;color:var(--leaf)}
+  .sec-title em,.case h3 em,.hero-lead em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--forest)}
+  .sec-lead{font-size:19px;max-width:52ch;margin-top:18px}
+  .sec-body{margin-top:56px}
+  .case{border-top:1px solid var(--ink);padding-top:26px;gap:16px}
+  .case h3{font-size:28px;letter-spacing:-.025em}
+  .case-result{background:none;padding:14px 0 0;border-top:1px solid var(--line);border-radius:0;font:600 17px/1.4 var(--display);color:var(--forest)}
+  .case-dark{position:relative;overflow:hidden;border:none;padding:48px;border-radius:6px;background:#0c2614;color:#eef2ea;display:grid;gap:40px}
+  @media(min-width:800px){.case-dark{grid-template-columns:1fr 1.15fr;align-items:end;padding:64px}}
+  .case-dark::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 0% 110%,rgba(56,107,61,.9),transparent 70%),radial-gradient(45% 60% at 100% -10%,rgba(224,217,95,.3),transparent 70%);pointer-events:none}
+  .case-dark > *{position:relative}
+  .case-dark .case-tag{color:#b9d58a}
+  .case-dark h3{font-size:clamp(28px,3.4vw,40px);line-height:1.08;color:#eef2ea}
+  .case-dark h3 em{color:#b9d58a}
+  .case-dark p{color:#a9bfa3}.case-dark strong{color:#eef2ea}
+  .cd-text{display:grid;gap:14px}
+  .cd-nums{display:grid;gap:22px;margin:0}
+  .cd-nums div{border-top:1px solid rgba(238,242,234,.22);padding-top:12px;display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:16px}
+  .cd-nums dt{font:400 clamp(48px,7vw,84px)/.9 var(--cond);color:#eef2ea}
+  .cd-nums dd{margin:0;color:#a9bfa3;font-size:16px}
+  .row{padding-block:20px}
+
+  /* v2: zigzag features with visuals, a dark content band, skill chips, alternating grounds */
+  .feature{display:grid;gap:28px;align-items:center;border-top:none;padding-top:0}
+  @media(min-width:800px){.feature{grid-template-columns:.8fr 1.2fr;gap:56px}.feature.flip{grid-template-columns:1.2fr .8fr}}
+  .feature-main{display:grid;gap:14px;align-content:start}
+  .feature-side{align-self:stretch;display:grid;align-content:center;gap:10px;padding:36px;border-radius:6px;background:var(--leaf-soft)}
+  .big-num{font:400 clamp(88px,12vw,150px)/.85 var(--cond);color:var(--forest);letter-spacing:-.01em}
+  .big-num span{color:var(--leaf)}
+  .big-cap{font:600 18px/1.3 var(--display);color:var(--forest);max-width:22ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+  .chips li{margin:0;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--forest)}
+  .feature-img{display:block;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(12,38,20,.45);transform:rotate(-1.5deg)}
+  .feature-img img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .big-inline{font-size:16px;color:var(--muted)}
+  .big-inline strong{font:400 56px/1 var(--cond);color:var(--forest);margin-right:8px;vertical-align:-6px}
+  .stack{position:relative;height:360px}
+  .stack img{position:absolute;width:58%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;box-shadow:0 24px 48px -20px rgba(12,38,20,.45)}
+  .stack img:nth-child(1){left:0;top:30px;transform:rotate(-7deg)}
+  .stack img:nth-child(2){left:21%;top:0;transform:rotate(2deg);z-index:2}
+  .stack img:nth-child(3){right:0;top:40px;transform:rotate(8deg)}
+  #work .cases{gap:88px}
+  .band-dark{position:relative;background:#0c2614;color:#eef2ea;border-top:none;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}
+  .band-dark::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 10% 100%,rgba(56,107,61,.75),transparent 70%),radial-gradient(40% 50% at 95% 0%,rgba(224,217,95,.22),transparent 70%);pointer-events:none}
+  .band-dark > *{position:relative}
+  .band-dark .sec-title,.band-dark .sec-title em{color:#eef2ea}.band-dark .sec-title em{color:#b9d58a}
+  .band-dark .sec-title::before{color:#b9d58a}
+  .band-dark .sec-lead,.band-dark .fmt{color:#a9bfa3}.band-dark a{color:#eef2ea}
+  .band-dark figcaption{color:#eef2ea}
+  .phones{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 28px;scrollbar-width:thin}
+  .phones .sample{flex:0 0 220px;scroll-snap-align:start}
+  .phones .sample-media{aspect-ratio:9/19;border:8px solid #050e08;border-radius:34px;background:#050e08;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06)}
+  .phones .sample-media img,.phones .sample-media video{border-radius:26px}
+  .phones .sample-media:not(.top):not(.reel) img{object-fit:contain;background:#050e08}
+  .phones .sample-media:hover{border-color:#173c22}
+  #projects{background:#ebefe6;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}
+  .skills-grid{display:grid;gap:18px}
+  @media(min-width:800px){.skills-grid{grid-template-columns:1fr 1fr}}
+  .skill{padding:26px;border:1px solid var(--line);border-radius:6px;background:#fff}
+  .skill h3{font-size:18px;margin-bottom:10px}
+  .skill .chips li{font-weight:500;color:var(--ink);background:var(--bg)}
 
   /* Header turns deep forest while the hero is on screen */
   header{transition:background-color .3s,border-color .3s,color .3s}
@@ -366,7 +433,7 @@
   <section class="intro">
     <div class="intro-top">
       <div>
-        <p class="hero-lead">I work on KOL marketing and social media for F&amp;B brands, and run community events.</p>
+        <p class="hero-lead">I work on KOL marketing and social media for F&amp;B brands, and run <em>community events</em>.</p>
         <p class="status">Open to Social Media &amp; Event roles · available now, full-time on-site</p>
       </div>
       <div class="hero-ctas">
@@ -385,13 +452,19 @@
 <main class="container">
 
   <section id="work">
-    <h2 class="sec-title">Work and experience</h2>
+    <h2 class="sec-title">Work and <em>experience</em></h2>
     <div class="sec-body cases">
-      <article class="case case-wide">
-        <p class="case-tag">Brand social media</p>
-        <h3>KOL marketing and social media for two F&amp;B brands at 52 Group</h3>
-        <p class="case-meta">Social Media &amp; Digital Marketing Intern · 52 Group (Hypr Caffeine &amp; Kazuhiro) · West Jakarta · Oct – Dec 2026</p>
-        <ul class="list">
+      <article class="case case-wide feature">
+        <div class="feature-side">
+          <p class="big-num">200<span>+</span></p>
+          <p class="big-cap">KOLs in the database I kept for two F&amp;B brands</p>
+          <ul class="chips"><li>Instagram</li><li>TikTok</li><li>Lemon8</li></ul>
+        </div>
+        <div class="feature-main">
+          <p class="case-tag">Brand social media</p>
+          <h3>KOL marketing and social media for <em>two F&amp;B brands</em></h3>
+          <p class="case-meta">Social Media &amp; Digital Marketing Intern · 52 Group (Hypr Caffeine &amp; Kazuhiro) · West Jakarta · Oct – Dec 2026</p>
+          <ul class="list">
           <li>Researched and sourced KOLs for two F&amp;B brands, and kept a database of 200+ general creators, food creators and local info accounts on Instagram, TikTok and Lemon8</li>
           <li>Evaluated rate cards against each account&rsquo;s real Reels views before a deal</li>
           <li>KPI: bring a KOL to visit an outlet once a week, backed by an SOP I drafted for the visits</li>
@@ -399,18 +472,26 @@
           <li>Wrote weekly marketing reports for management: KOL funnel, PICA and campaign updates, with next steps</li>
           <li>Coordinated the 11.11, Halloween and Christmas promotions with Operations, Finance and IT, and handled the TikTok GO merchant registration</li>
         </ul>
+        </div>
       </article>
-      <article class="case">
-        <p class="case-tag">Case study</p>
-        <h3>Paid Reels Collab with a Local Info Account</h3>
-        <p class="case-meta">52 Group · F&amp;B brand</p>
-        <p><strong>Context.</strong> A paid Reels collaboration for an F&amp;B brand at 52 Group.</p>
-        <p><strong>Approach.</strong> Before the deal, I evaluated the account&rsquo;s rate card against the real views on its Reels.</p>
-        <p class="case-result">9,500+ unique viewers · 16,000+ views · 96% of viewers were not followers</p>
+      <article class="case case-wide case-dark">
+        <div class="cd-text">
+          <p class="case-tag">Case study · 52 Group</p>
+          <h3>Paid Reels collab with a <em>local info account</em></h3>
+          <p><strong>Context.</strong> A paid Reels collaboration for an F&amp;B brand at 52 Group.</p>
+          <p><strong>Approach.</strong> Before the deal, I evaluated the account&rsquo;s rate card against the real views on its Reels.</p>
+        </div>
+        <dl class="cd-nums">
+          <div><dt>9,500+</dt><dd>unique viewers</dd></div>
+          <div><dt>16,000+</dt><dd>views</dd></div>
+          <div><dt>96%</dt><dd>of viewers were not followers</dd></div>
+        </dl>
       </article>
-      <article class="case">
-        <p class="case-tag">Community programs</p>
-        <h3>Designing community programs at Kita Bahagia</h3>
+      <article class="case case-wide feature">
+        <a class="feature-img" href="#projects" aria-label="See kitabahagia.id"><img src="img/projects/kitabahagia-web-thumb.webp" alt="Home page of kitabahagia.id" loading="lazy" /></a>
+        <div class="feature-main">
+          <p class="case-tag">Community programs</p>
+        <h3>Designing community programs at <em>Kita Bahagia</em></h3>
         <p class="case-meta">Event Staff (Concept) &amp; Web Developer · Jakarta · Feb 2026 to now</p>
         <ul class="list">
           <li>Designed 6 programs and led 2 of them as Project Leader</li>
@@ -418,17 +499,25 @@
           <li>Built and run the community&rsquo;s website, kitabahagia.id</li>
         </ul>
         <p><a class="text-link" href="#projects">See the website</a></p>
+        </div>
       </article>
-      <article class="case case-wide">
-        <p class="case-tag">Social media</p>
-        <h3>Running Instagram for Gerakan Pendidikan Berdampak</h3>
-        <p class="case-meta">Social Media Officer · South Tangerang · Apr – Sep 2026</p>
-        <p>GPB runs literacy and character programs for children with volunteers. The account recruits volunteers for each batch and reports on each program.</p>
-        <ul class="list">
-          <li>Planned the content calendar and wrote the captions</li>
-          <li>Ran the feed: volunteer-call flyers, program-report carousels, recap reels and quote posts</li>
-        </ul>
-        <p class="case-result">84.4K views in 30 days · 683 followers · reels up to 1.8K views each</p>
+      <article class="case case-wide feature flip">
+        <div class="feature-main">
+          <p class="case-tag">Social media</p>
+          <h3>Running Instagram for <em>Gerakan Pendidikan Berdampak</em></h3>
+          <p class="case-meta">Social Media Officer · South Tangerang · Apr – Sep 2026</p>
+          <p>GPB runs literacy and character programs for children with volunteers. The account recruits volunteers for each batch and reports on each program.</p>
+          <ul class="list">
+            <li>Planned the content calendar and wrote the captions</li>
+            <li>Ran the feed: volunteer-call flyers, program-report carousels, recap reels and quote posts</li>
+          </ul>
+          <p class="big-inline"><strong>84.4K</strong> views in 30 days · 683 followers</p>
+        </div>
+        <div class="stack" aria-hidden="true">
+          <img src="img/content/batch2-report-thumb.webp" alt="" loading="lazy" />
+          <img src="img/content/volunteer-call-thumb.webp" alt="" loading="lazy" />
+          <img src="img/content/soft-news-thumb.webp" alt="" loading="lazy" />
+        </div>
       </article>
     </div>
     <div class="clips-head">
@@ -470,10 +559,10 @@
     </div>
   </section>
 
-  <section id="content">
-    <h2 class="sec-title">Content</h2>
+  <section id="content" class="band-dark">
+    <h2 class="sec-title">Posts and <em>reels</em></h2>
     <p class="sec-lead">Posts and reels from <a href="https://www.instagram.com/gerakanpendidikanberdampak/" target="_blank" rel="noreferrer">@gerakanpendidikanberdampak</a>, the account I ran at GPB.</p>
-    <div class="sec-body samples">
+    <div class="sec-body samples phones">
       <figure class="sample">
         <div class="sample-media reel" id="reel">
           <video preload="none" playsinline poster="img/content/recap-reel-poster.webp" aria-label="Recap reel from a GPB volunteer program">
@@ -518,7 +607,7 @@
   </section>
 
   <section id="projects">
-    <h2 class="sec-title">Projects</h2>
+    <h2 class="sec-title">Side <em>projects</em></h2>
     <p class="sec-lead">Web, video and photo work outside the social media work above.</p>
     <div class="sec-body">
       <article class="project">
@@ -614,18 +703,12 @@
   </section>
 
   <section id="skills">
-    <h2 class="sec-title">Skills</h2>
-    <dl class="sec-body rows">
-      <div class="row"><dt>Events</dt><dd>Event concept and program design, budgeting (RAB), vendor and partner coordination, on-ground logistics</dd></div>
-      <div class="row"><dt>Social media</dt><dd>Content planning and content calendars, KOL and influencer outreach, rate card evaluation, posting schedule, copywriting (captions), short-form video editing, graphic design, trend research, event documentation, basic paid ads</dd></div>
-      <div class="row"><dt>Platforms</dt><dd>Instagram Professional Dashboard (Insights), Meta Business Suite, Meta Ads Manager (basic), TikTok and TikTok Studio, Google Trends</dd></div>
-      <div class="row"><dt>Languages</dt><dd>Indonesian (native), English (active, spoken and written)</dd></div>
-      <div class="row"><dt>Tools</dt><dd>Canva, CapCut, Adobe Premiere, Notion, Google Sheets and Workspace, Microsoft Office, AI assistants (ChatGPT, Claude) for ideas and caption drafts, Python (basic)</dd></div>
-    </dl>
+    <h2 class="sec-title">What I&rsquo;m <em>good at</em></h2>
+    <div class="sec-body skills-grid"><div class="skill"><h3>Events</h3><ul class="chips"><li>Event concept and program design</li><li>budgeting (RAB)</li><li>vendor and partner coordination</li><li>on-ground logistics</li></ul></div><div class="skill"><h3>Social media</h3><ul class="chips"><li>Content planning and content calendars</li><li>KOL and influencer outreach</li><li>rate card evaluation</li><li>posting schedule</li><li>copywriting (captions)</li><li>short-form video editing</li><li>graphic design</li><li>trend research</li><li>event documentation</li><li>basic paid ads</li></ul></div><div class="skill"><h3>Platforms</h3><ul class="chips"><li>Instagram Professional Dashboard (Insights)</li><li>Meta Business Suite</li><li>Meta Ads Manager (basic)</li><li>TikTok and TikTok Studio</li><li>Google Trends</li></ul></div><div class="skill"><h3>Languages</h3><ul class="chips"><li>Indonesian (native)</li><li>English (active, spoken and written)</li></ul></div><div class="skill"><h3>Tools</h3><ul class="chips"><li>Canva</li><li>CapCut</li><li>Adobe Premiere</li><li>Notion</li><li>Google Sheets and Workspace</li><li>Microsoft Office</li><li>AI assistants (ChatGPT, Claude) for ideas and caption drafts</li><li>Python (basic)</li></ul></div></div>
   </section>
 
   <section id="education">
-    <h2 class="sec-title">Education, certificates and awards</h2>
+    <h2 class="sec-title">Education and <em>awards</em></h2>
     <div class="sec-body rows">
       <div class="row"><p class="k">Education</p><div><p>IPB University (Institut Pertanian Bogor)</p><p class="sub">Undergraduate, Physics</p></div><p class="when">2024 – 2028 (expected)</p></div>
       <div class="row"><p class="k">Education</p><div><p>SMAS Kartika I-2 Medan</p><p class="sub">Senior high school, final score 91.30/100</p></div><p class="when">2021 – 2024</p></div>
@@ -636,7 +719,7 @@
   </section>
 
   <section id="contact" class="contact">
-    <h2 class="sec-title">Contact</h2>
+    <h2 class="sec-title">Let&rsquo;s <em>talk</em></h2>
     <p class="sec-lead">I&rsquo;m open to Social Media and Event roles and available now, full-time on-site. Email or WhatsApp reaches me fastest.</p>
     <a class="contact-lead" href="mailto:ahmadfajri2211@gmail.com" aria-label="Email ahmadfajri2211@gmail.com">ahmadfajri2211@gmail.com</a>
     <dl class="sec-body rows contact-rows">
@@ -794,17 +877,18 @@
       countIO.observe(el);
     });
 
-    // Section titles rise in word by word
+    // Section titles rise in word by word (an <em> word keeps its serif accent)
     document.querySelectorAll("main .sec-title").forEach((h) => {
-      const words = h.textContent.trim().split(/\s+/);
+      const parts = [];
+      h.childNodes.forEach((n) => n.textContent.trim().split(/\s+/).filter(Boolean).forEach((w) => parts.push([w, n.nodeName === "EM"])));
       h.setAttribute("aria-label", h.textContent.trim());
       h.textContent = "";
-      words.forEach((w, i) => {
-        const outer = document.createElement("span"), inner = document.createElement("span");
+      parts.forEach(([w, em], i) => {
+        const outer = document.createElement("span"), inner = document.createElement(em ? "em" : "span");
         outer.className = "tw"; outer.setAttribute("aria-hidden", "true");
         inner.textContent = w; inner.style.setProperty("--wi", i);
         outer.append(inner); h.append(outer);
-        if (i < words.length - 1) h.append(" ");
+        if (i < parts.length - 1) h.append(" ");
       });
     });
 
