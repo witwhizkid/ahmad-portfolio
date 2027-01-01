@@ -718,8 +718,10 @@ import { RGBELoader } from "./vendor/addons/RGBELoader.js";
 const canvas = document.getElementById("scene"), stage = document.getElementById("stage");
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { document.documentElement.classList.add("no-webgl"); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const lite = matchMedia("(pointer: coarse)").matches || innerWidth < 700; // phones and tablets get the lighter settings
+const Q = { dpr: Math.min(devicePixelRatio, lite ? 1.5 : 2) };
+renderer.setPixelRatio(Q.dpr);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = lite ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; /* set per palette below */
 
 // Colour palettes for the stadium (?p=brand | night | retro); the original colourful one stays as "play"
@@ -744,14 +746,14 @@ renderer.toneMappingExposure = C.exp;
 const hemiL = new THREE.HemisphereLight(...C.hemi); hemiL.intensity *= .78; scene.add(hemiL);
 const sun = new THREE.DirectionalLight(...C.sun);
 sun.position.set(-21, 10.5, 7); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22 }); sun.shadow.radius = 4; sun.shadow.bias = -.0005;
+sun.shadow.mapSize.setScalar(lite ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22 }); sun.shadow.radius = 4; sun.shadow.bias = -.0005;
 scene.add(sun);
 
 const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .55, metalness: 0, ...o });
 const rbox = (w, h, d, r, m) => { const g = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, r), m); g.castShadow = g.receiveShadow = true; return g; };
 const TL = new THREE.TextureLoader();
 const ptex = (url, rx = 1, ry = 1, srgb = false) => { const t = TL.load(url); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
-const pmat = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: .38, metalness: 0, clearcoat: 1, clearcoatRoughness: .18, ...o });
+const pmat = (c, o = {}) => { if (lite) { const { clearcoat, clearcoatRoughness, transmission, ...r } = o; return new THREE.MeshStandardMaterial({ color: c, roughness: .3, metalness: 0, ...r }); } return new THREE.MeshPhysicalMaterial({ color: c, roughness: .38, metalness: 0, clearcoat: 1, clearcoatRoughness: .18, ...o }); };
 const concreteMat = (rx, ry, tint = 0xffffff) => new THREE.MeshStandardMaterial({ color: tint, map: ptex("img/tex/concrete.jpg", rx, ry, true), normalMap: ptex("img/tex/concrete_n.jpg", rx, ry), normalScale: new THREE.Vector2(.8, .8), roughness: .92 });
 const mesh = (geo, m) => { const g = new THREE.Mesh(geo, m); g.castShadow = g.receiveShadow = true; return g; };
 
@@ -761,7 +763,7 @@ const tex = (() => {
   for (let i = 0; i < 18; i++) { g.fillStyle = i % 2 ? "#5cba46" : "#438f35"; g.fillRect(i * W / 18, 0, W / 18 + 1, H); }
   for (let j = 0; j < 10; j++) if (j % 2) { g.fillStyle = "rgba(255,255,255,.05)"; g.fillRect(0, j * H / 10, W, H / 10 + 1); }
   // grain: tiny blade flecks
-  for (let i = 0; i < 90000; i++) { const x = Math.random() * W, y = Math.random() * H, l = Math.random(); g.fillStyle = l > .5 ? `rgba(255,255,220,${.05 + Math.random() * .06})` : `rgba(10,50,10,${.05 + Math.random() * .07})`; g.fillRect(x, y, 1.4, 2.6 + Math.random() * 2); }
+  for (let i = 0, n = lite ? 30000 : 90000; i < n; i++) { const x = Math.random() * W, y = Math.random() * H, l = Math.random(); g.fillStyle = l > .5 ? `rgba(255,255,220,${.05 + Math.random() * .06})` : `rgba(10,50,10,${.05 + Math.random() * .07})`; g.fillRect(x, y, 1.4, 2.6 + Math.random() * 2); }
   // worn goalmouths and centre
   const wear = (x, y, r) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(150,140,80,.22)"); gr.addColorStop(1, "rgba(150,140,80,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
   wear(6 * u, 34 * u, 7 * u); wear(99 * u, 34 * u, 7 * u); wear(52.5 * u, 34 * u, 5 * u);
@@ -898,19 +900,62 @@ const fans = []; // {x,y,z,col,row,ph}
 for (let r = 0; r < T.rows; r++) for (let c = 0; c < T.cols; c++) fans.push({ x: (c - (T.cols - 1) / 2) * T.pitch, y: .2 + r * T.rise, z: T.z0 - r * T.run, c, r, ph: Math.random() * 6.28, side: 0, s: .55 });
 // side stands get fans too (4 tiers each, built like stand())
 [[-11.6, -1], [11.6, 1]].forEach(([sx, sg]) => { for (let i = 0; i < 4; i++) for (let k = 0; k < 34; k++) { const along = -5.3 + k * .32, out = i * .85; fans.push({ x: sx + sg * out, y: .625 + i * .5, z: along * -sg, c: k, r: i, ph: Math.random() * 6.28, side: sg }); } });
-const body = new THREE.InstancedMesh(new THREE.BoxGeometry(.2, .24, .14), mat(0xffffff), fans.length);
-const head = new THREE.InstancedMesh(new THREE.SphereGeometry(.085, 10, 8), mat(0xffffff), fans.length);
-fans.forEach((f, i) => { body.setColorAt(i, tmpC.set(SHIRTS[(i * 7 + f.r) % SHIRTS.length])); head.setColorAt(i, tmpC.set(SKIN[(i * 3) % SKIN.length])); });
+const SIDE0 = T.cols * T.rows, nSide = fans.length - SIDE0;
+// realistic mix: home shirts, white away shirts and everyday clothes; a few empty seats; different heights
+const CLOTHES = [0x1d5f33, 0x1d5f33, 0x2a7a44, 0xf2f2ee, 0x23272b, 0x3a4048, 0x27344f, 0x6b6f72, 0x8a2d2d, 0xc9b79a, 0x1d5f33, 0xe8e8e2];
+const SKIN2 = [0xf3cfae, 0xe0b08a, 0xc68d62, 0xa56c45, 0x7c4d30, 0x5a3723];
+const HAIR = [0x1b1510, 0x2b1d14, 0x4a3222, 0x141414, 0x8a6a3e, 0x1b1510, 0xd8d2c6];
+fans.forEach((f, i) => { if (i < SIDE0) return; f.s = .88 + Math.random() * .24; f.jx = (Math.random() - .5) * .06; f.lean = (Math.random() - .5) * .25; f.arms = Math.random(); f.empty = Math.random() < .07;
+  f.cap = Math.random() < .12; f.scarf = Math.random() < .3; });
+const body = new THREE.InstancedMesh(new THREE.BoxGeometry(.2, .24, .14), mat(0xffffff), SIDE0);
+const head = new THREE.InstancedMesh(new THREE.SphereGeometry(.085, 10, 8), mat(0xffffff), SIDE0);
+const cloth = { roughness: .85 };
+const torsoG = new THREE.CapsuleGeometry(.085, .12, 4, 10); torsoG.scale(1, 1, .72);
+const pTorso = new THREE.InstancedMesh(torsoG, mat(0xffffff, cloth), nSide);
+const pLegs = new THREE.InstancedMesh(new THREE.BoxGeometry(.15, .1, .2), mat(0x2a2f36, cloth), nSide);
+const pHead = new THREE.InstancedMesh(new THREE.SphereGeometry(.062, 14, 10), mat(0xffffff, { roughness: .6 }), nSide);
+const hairG = new THREE.SphereGeometry(.066, 14, 8, 0, Math.PI * 2, 0, Math.PI * .55); const pHair = new THREE.InstancedMesh(hairG, mat(0xffffff, { roughness: .9 }), nSide);
+const armG = new THREE.CapsuleGeometry(.026, .13, 3, 6); armG.translate(0, -.09, 0);
+const pArm = new THREE.InstancedMesh(armG, mat(0xffffff, cloth), nSide * 2);
+const pScarf = new THREE.InstancedMesh(new THREE.TorusGeometry(.055, .02, 6, 14), mat(0xc6ef6a, cloth), nSide);
+for (let j = 0; j < nSide; j++) { const f = fans[SIDE0 + j], top = CLOTHES[(Math.random() * CLOTHES.length) | 0];
+  pTorso.setColorAt(j, tmpC.set(top)); pArm.setColorAt(j * 2, tmpC); pArm.setColorAt(j * 2 + 1, tmpC);
+  pHead.setColorAt(j, tmpC.set(SKIN2[(Math.random() * SKIN2.length) | 0]));
+  pHair.setColorAt(j, tmpC.set(f.cap ? [0x1d5f33, 0xf2f2ee, 0x23272b][j % 3] : HAIR[(Math.random() * HAIR.length) | 0]));
+  pScarf.setColorAt(j, tmpC.set(j % 2 ? 0xc6ef6a : 0x1d5f33)); }
+[pTorso, pLegs, pHead, pHair, pArm, pScarf].forEach((m) => { m.castShadow = !lite; m.receiveShadow = true; m.frustumCulled = false; world.add(m); });
+const Q2 = new THREE.Quaternion(), M4 = new THREE.Matrix4(), M5 = new THREE.Matrix4(), HIDE = new THREE.Matrix4().makeScale(0, 0, 0), V3 = new THREE.Vector3(), Qt = new THREE.Quaternion(), E3 = new THREE.Euler(), S3 = new THREE.Vector3();
+function placeSideFan(j, t) {
+  const f = fans[SIDE0 + j];
+  if (f.empty) { [pTorso, pLegs, pHead, pHair, pScarf].forEach((m) => m.setMatrixAt(j, HIDE)); pArm.setMatrixAt(j * 2, HIDE); pArm.setMatrixAt(j * 2 + 1, HIDE); return; }
+  const wave = Math.sin(t * (3 + cheer * 5) + f.ph), hop = Math.max(0, wave) * (.015 + cheer * .09), s = f.s;
+  const along = f.jx, up = Math.min(1, Math.max(0, (f.arms - .55 + cheer * .9))) ;
+  // fan frame: facing the pitch
+  E3.set(0, -f.side * Math.PI / 2, 0); Qt.setFromEuler(E3);
+  const P = (lx, ly, lz) => V3.set(lx, ly, lz).applyQuaternion(Qt).add(S3.set(f.x, f.y, f.z + along));
+  const put = (m, idx, lx, ly, lz, rx = 0, rz = 0, sc = 1) => { E3.set(rx, -f.side * Math.PI / 2, rz, "YXZ"); M4.compose(P(lx * s, ly * s, lz * s), Q2.setFromEuler(E3), S3.set(s * sc, s * sc, s * sc)); m.setMatrixAt(idx, M4); };
+  const by = .05 + hop / s;
+  put(pLegs, j, 0, by + .02, .05);
+  put(pTorso, j, 0, by + .17, 0, f.lean * .3);
+  put(pHead, j, 0, by + .36, .01);
+  put(pHair, j, 0, by + .375, 0, -.25);
+  put(pScarf, j, 0, by + .275, 0, Math.PI / 2 - .2, 0, f.scarf ? 1 : 0.001);
+  const ang = .15 + up * (2.5 + Math.sin(t * 6 + f.ph) * .25);
+  put(pArm, j * 2, -.1, by + .26, 0, 0, -ang); put(pArm, j * 2 + 1, .1, by + .26, 0, 0, ang);
+}
+fans.forEach((f, i) => { if (i >= SIDE0) return; body.setColorAt(i, tmpC.set(SHIRTS[(i * 7 + f.r) % SHIRTS.length])); head.setColorAt(i, tmpC.set(SKIN[(i * 3) % SKIN.length])); });
 body.castShadow = head.castShadow = false; body.frustumCulled = head.frustumCulled = false; world.add(body, head);
 let cheer = .25; // 0 calm .. 1 goal celebration
 function updateFans(t) {
   fans.forEach((f, i) => {
+    if (i >= SIDE0) { placeSideFan(i - SIDE0, t); return; }
     if (f.side === 0 && f.hide === 1 && f.done) return;
     const hop = Math.max(0, Math.sin(t * (3 + cheer * 5) + f.ph)) * (.03 + cheer * .16), hid = f.hide || 0;
     dummy.position.set(f.x, f.y + .12 * (f.s || 1) + hop * (f.s || 1), f.z); dummy.rotation.set(0, f.side ? -f.side * Math.PI / 2 : 0, 0); dummy.scale.setScalar(Math.max((1 - hid) * (f.s || 1), .001)); if (hid === 1) f.done = true; dummy.updateMatrix(); body.setMatrixAt(i, dummy.matrix);
     dummy.position.y += .21 * (f.s || 1); dummy.updateMatrix(); head.setMatrixAt(i, dummy.matrix);
   });
   body.instanceMatrix.needsUpdate = head.instanceMatrix.needsUpdate = true;
+  [pTorso, pLegs, pHead, pHair, pArm, pScarf].forEach((m) => { m.instanceMatrix.needsUpdate = true; });
 }
 // the card display: one card per north-stand fan, lying on the slope so the cards join into one picture
 const slope = Math.atan2(T.rise, T.run), cardH = Math.hypot(T.rise, T.run);
@@ -1038,7 +1083,7 @@ props.ball = (() => {
   g.fillStyle = "#fff"; g.fillRect(0, 0, 512, 256); g.fillStyle = "#15201a";
   for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) { const cx = x * 88 + (y % 2) * 44 + 20, cy = y * 70 + 20; g.beginPath(); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2 - Math.PI / 2; g.lineTo(cx + Math.cos(a) * 22, cy + Math.sin(a) * 22); } g.fill(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  return mesh(new THREE.SphereGeometry(.55, 40, 28), new THREE.MeshPhysicalMaterial({ map: t, roughness: .5, normalMap: ptex("img/tex/leather_n.jpg", 3, 2), normalScale: new THREE.Vector2(.6, .6), clearcoat: .8, clearcoatRoughness: .25 }));
+  return mesh(new THREE.SphereGeometry(.55, 40, 28), new (lite ? THREE.MeshStandardMaterial : THREE.MeshPhysicalMaterial)({ map: t, roughness: .5, normalMap: ptex("img/tex/leather_n.jpg", 3, 2), normalScale: new THREE.Vector2(.6, .6), clearcoat: .8, clearcoatRoughness: .25 }));
 })();
 // clapperboard
 props.clap = (() => {
@@ -1055,7 +1100,7 @@ props.clap = (() => {
 props.phones = (() => {
   const g = new THREE.Group();
   const band = mesh(new THREE.TorusGeometry(.75, .11, 16, 48, Math.PI), pmat(0xff6b57)); band.position.y = .35; g.add(band);
-  [-.75, .75].forEach((x) => { const cup = mesh(new THREE.CylinderGeometry(.34, .34, .3, 32), new THREE.MeshPhysicalMaterial({ color: 0x10281a, metalness: .6, roughness: .3, clearcoat: 1 })); cup.rotation.z = Math.PI / 2; cup.position.set(x, .1, 0); g.add(cup);
+  [-.75, .75].forEach((x) => { const cup = mesh(new THREE.CylinderGeometry(.34, .34, .3, 32), new THREE.MeshStandardMaterial({ color: 0x10281a, metalness: .6, roughness: .28 })); cup.rotation.z = Math.PI / 2; cup.position.set(x, .1, 0); g.add(cup);
     const pad = mesh(new THREE.CylinderGeometry(.28, .28, .06, 32), mat(0xffd34d, { roughness: .75, normalMap: ptex("img/tex/pad_n.jpg", 1, 1) })); pad.rotation.z = Math.PI / 2; pad.position.set(x - Math.sign(x) * .17, .1, 0); g.add(pad); });
   return g;
 })();
@@ -1369,7 +1414,7 @@ function frame() {
   lampMats.forEach((m, i) => m.color.set(i < intro.lights ? 0xfffbe0 : 0x3a4540));
   lampGlows.forEach((g, i) => { const li = i >> 1, streak = i % 2; g.material.opacity = li < intro.lights ? (streak ? .45 : .8) + Math.sin(t * 3 + li) * .05 : 0; });
   const lit = Math.min(intro.lights / 4, 1); renderer.toneMappingExposure += ((.3 + lit * (C.exp - .3)) - renderer.toneMappingExposure) * (reduce ? 1 : .09);
-  stage.style.setProperty("--dim", String(tunnel.on ? .15 : 1 - lit));
+  setVar("--dim", tunnel.on ? .15 : Math.round((1 - lit) * 100) / 100);
   // card display: raise, then cycle the messages
   if (MSGS.length) {
     cards.count = T.cols * T.rows;
@@ -1381,14 +1426,17 @@ function frame() {
     } else cards.count = 0;
   }
   leds.forEach((tx) => { tx.offset.x = (t * .035) % 1; });
-  stage.style.setProperty("--tilt", String(Math.min(Math.max((e - .35) / .45, 0), 1)));
+  if (!lite) setVar("--tilt", Math.round(Math.min(Math.max((e - .35) / .45, 0), 1) * 50) / 50);
   if (!reduce) { updateBanner(t); updateFans(t); updateFlashes(t); updateFlags(t); updateBursts(dt); updateConfetti(dt); confOn = Math.max(confOn, 0); }
   updateSmoke(t, reduce ? 0 : dt, lit >= 1 && !reduce);
   if (cheer > .35) cheer = Math.max(.35, cheer - dt * .05);
   placeLabels(); placeSay();
   renderer.render(scene, camera);
+  if (!tunnel.on && Q.step !== 2) { Q.n = (Q.n || 0) + 1; Q.sum = (Q.sum || 0) + dt; if (Q.n >= 60) { const avg = Q.sum / Q.n; Q.n = Q.sum = 0;
+    if (avg > 1 / 40) { if (Q.dpr > 1) { Q.dpr = Math.max(1, Q.dpr - .5); renderer.setPixelRatio(Q.dpr); resize(); } else { renderer.shadowMap.enabled = false; scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.needsUpdate = true; }); }); Q.step = 2; } } } }
   requestAnimationFrame(frame);
 }
+function setVar(k, v) { if (setVar[k] !== v) { setVar[k] = v; stage.style.setProperty(k, String(v)); } }
 updateFans(0); onScroll(); frame();
 </script>
 <div class="goal-toast" role="status" aria-live="polite"></div>
