@@ -146,9 +146,9 @@ def j(name):
 
 # ---------- shared facts ----------
 JOBS = [
-    ("Oct 2026 – now", "Social Media &amp; Digital Marketing Intern", "52 Group (Hypr Caffeine &amp; Kazuhiro), Tangerang",
-     "Run outreach to 200+ KOLs on Instagram, TikTok and Lemon8, own a weekly KOL outlet-visit KPI, wrote the KOL visit SOP, send weekly KOL funnel and PICA reports, and coordinate promotions with Operations, Finance and IT."),
-    ("Apr – Oct 2026", "Social Media Officer", "Gerakan Pendidikan Berdampak, South Tangerang",
+    ("Oct – Dec 2026", "Social Media &amp; Digital Marketing Intern", "52 Group (Hypr Caffeine &amp; Kazuhiro), West Jakarta",
+     "Kept a database of 200+ KOLs on Instagram, TikTok and Lemon8, evaluated rate cards by real Reels views, drafted the KOL outlet-visit SOP, wrote content briefs, sent weekly KOL funnel and PICA reports, and coordinated promotions with Operations, Finance and IT."),
+    ("Apr – Sep 2026", "Social Media Officer", "Gerakan Pendidikan Berdampak, South Tangerang",
      "Ran the Instagram account: content plan, posting schedule, captions, flyers, carousels and reels. 84.4K views in 30 days."),
     ("Feb 2026 – now", "Event Staff (Concept) &amp; Web Developer", "Kita Bahagia, Jakarta",
      "Designed 6 programs and led 2 as Project Leader, coordinating 100+ participants, committee members and vendors; built and run kitabahagia.id."),
@@ -178,14 +178,14 @@ def cover(roles, label):
 
 def p52(n, kicker="Brand social media"):
     return f'''<section class="page"><div class="case">
-<div class="text"><p class="kicker">{kicker}</p><h2 class="title">KOL outreach for two F&amp;B brands at 52 Group</h2>
-<p class="meta">Social Media &amp; Digital Marketing Intern · 52 Group (Hypr Caffeine &amp; Kazuhiro) · Tangerang · Oct 2026 to now</p>
-<ul><li>Run outreach to 200+ KOLs (general creators, food creators and local info accounts) on Instagram, TikTok and Lemon8</li>
-<li>Own a weekly KPI: bringing a KOL to visit an outlet once a week</li>
-<li>Wrote the SOP for KOL visits to the outlets</li>
-<li>Send weekly reports: KOL funnel and PICA</li>
-<li>Evaluate rate cards against each account&rsquo;s real Reels views before a deal</li>
-<li>Coordinate the 11.11, Halloween and Christmas promotions with the Operations, Finance and IT teams</li></ul></div>
+<div class="text"><p class="kicker">{kicker}</p><h2 class="title">KOL marketing and social media for two F&amp;B brands</h2>
+<p class="meta">Social Media &amp; Digital Marketing Intern · 52 Group (Hypr Caffeine &amp; Kazuhiro) · West Jakarta · Oct – Dec 2026</p>
+<ul><li>Researched and sourced KOLs, keeping a database of 200+ general creators, food creators and local info accounts on Instagram, TikTok and Lemon8</li>
+<li>Evaluated rate cards against each account&rsquo;s real Reels views before a deal</li>
+<li>KPI: bring a KOL to visit an outlet once a week, backed by an SOP I drafted</li>
+<li>Helped concept content and wrote briefs for the design team</li>
+<li>Wrote weekly reports for management: KOL funnel, PICA and campaign updates</li>
+<li>Coordinated the 11.11, Halloween and Christmas promotions with Operations, Finance and IT, and handled TikTok GO merchant registration</li></ul></div>
 <div class="numbers"><div class="ambient"></div>
 <div class="cs"><p class="kicker">Case study</p><h3>Paid Reels Collab with a Local Info Account</h3>
 <p><b>Context.</b> A paid Reels collaboration for an F&amp;B brand at 52 Group.</p>
@@ -200,7 +200,7 @@ def p52(n, kicker="Brand social media"):
 def gpb(n, kicker, title, desc):
     return f'''<section class="page"><div class="case">
 <div class="text"><p class="kicker">{kicker}</p><h2 class="title">{title}</h2>
-<p class="meta">Social Media Officer · Gerakan Pendidikan Berdampak · South Tangerang · Apr – Oct 2026</p>
+<p class="meta">Social Media Officer · Gerakan Pendidikan Berdampak · South Tangerang · Apr – Sep 2026</p>
 <p class="desc">{desc}</p>
 <ul><li>Planned the content calendar and wrote the captions</li><li>Ran the feed: volunteer-call flyers for each batch, program-report carousels, recap reels and quote posts</li></ul>
 <p class="result">84.4K views in 30 days · 683 followers · reels up to 1.8K views each</p>
@@ -222,7 +222,7 @@ def kb(n, kicker="Event"):
 <ul><li>Designed 6 programs and led 2 of them as Project Leader</li><li>Coordinated 100+ participants, committee members and vendors in total</li><li>Built and run the community&rsquo;s website, kitabahagia.id</li></ul>
 <p class="kicker" style="margin-top:8mm">Website</p><h3 style="font-size:14pt;margin-top:2mm">I also built kitabahagia.id</h3>
 <p class="meta">Solo project · Started Aug 2026</p>
-<p style="margin-top:3mm">My own concept, design and build. People browse the programs, check the schedule, sign up as volunteers and check their registration status. <a class="link" href="https://kitabahagia.id/">kitabahagia.id</a></p></div>
+<p style="margin-top:3mm">My own concept, design and build. A 20-page site with an admin dashboard, QRIS payments, attendance check-in and automated certificates. <a class="link" href="https://kitabahagia.id/">kitabahagia.id</a></p></div>
 <div class="kb"><div class="shot web"><img src="{j('projects/kitabahagia-web')}"/></div><p class="cap">kitabahagia.id: programs, schedule, volunteer stories, partnerships, sign-up and status check</p></div>
 </div>{folio(n, "Kita Bahagia")}</section>'''
 
@@ -249,7 +249,7 @@ def general():
     P = [cover("Social Media &amp; Digital Marketing · Events", "Portfolio · 2026")]
     P.append(f'''<section class="page"><div class="about">
 <div><p class="kicker">About</p>
-<p class="lead" style="margin-top:4mm;font-size:21pt;line-height:1.2">I run social media and KOL outreach for F&amp;B brands, and coordinate community events.</p>
+<p class="lead" style="margin-top:4mm;font-size:21pt;line-height:1.2">I work on KOL marketing and social media for F&amp;B brands, and run community events.</p>
 <p class="status">Open to Social Media &amp; Event roles · available now, full-time on-site</p>
 <dl class="stats">
 <div class="stat"><dt>100+</dt><dd>participants, committee members and vendors I coordinated at Kita Bahagia</dd></div>
@@ -292,7 +292,7 @@ def community():
 <p class="status">Available for a 6-month program, online and offline · based in Depok</p>
 <dl class="stats">
 <div class="stat"><dt>100+</dt><dd>participants, committee members and vendors I coordinated at Kita Bahagia</dd></div>
-<div class="stat"><dt>200+</dt><dd>KOLs I reach out to at 52 Group</dd></div>
+<div class="stat"><dt>200+</dt><dd>KOLs in the database I kept at 52 Group</dd></div>
 <div class="stat"><dt>84.4K</dt><dd>Instagram views in 30 days for an education movement</dd></div></dl>
 <p class="why"><b>Physics student at IPB University (2024–2028).</b> I&rsquo;ve finished my required classes, so I have the time to commit to a full program cycle.</p>
 </div>
@@ -307,7 +307,7 @@ def community():
            ("Running programs and tracking participants", "Program execution and participant progress",
             "At <b>Kita Bahagia</b> I designed 6 programs and led 2 of them as Project Leader, coordinating 100+ participants, committee members and vendors in total."),
            ("Outreach and coordination", "Reaching people and working across teams",
-            "At <b>52 Group</b> I reach out to 200+ KOLs, send weekly KOL funnel and PICA reports, and coordinate the 11.11, Halloween and Christmas promotions with Operations, Finance and IT."),
+            "At <b>52 Group</b> I kept a database of 200+ KOLs, sent weekly KOL funnel and PICA reports, and coordinated the 11.11, Halloween and Christmas promotions with Operations, Finance and IT."),
            ("Education and youth development", "Interest in education and young people",
             "Volunteer teacher at <b>Gerakan Mengajar Desa</b>, mentoring staff for incoming students, orphanage teaching and educational trips, and social media for <b>GPB</b>&rsquo;s literacy programs for children."),
            ("Google Workspace", "Daily tools", "Google Sheets and Google Workspace, Notion and Microsoft Office."),
