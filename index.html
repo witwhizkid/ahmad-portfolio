@@ -143,14 +143,139 @@
   .lime-b{background:var(--lime)}
   .foot{margin-top:60px !important;font-size:13px !important}
   .after p{max-width:52ch;margin:0 auto;color:#4d6355}
+
+  /* Multi-page: the stadium is the home page, each section is its own page in an overlay */
+  .logo{font-weight:800;color:inherit;text-decoration:none}
+  nav.top .links a[aria-current=page]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:4px;text-underline-offset:6px}
+  html.locked{overflow:hidden}
+  .locked .title,.locked .hint{visibility:hidden}
+  .pages{position:fixed;inset:0;z-index:40;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;background:var(--cream)}
+  .pages.on{visibility:visible}
+  .page{display:none;min-height:100svh}
+  .page.on{display:block}
+  .pages .sec,.pages .sec.band,.pages .sec.band2{width:auto;margin:0;padding:112px max(16px,calc(50% - 560px)) 48px}
+  .page[data-page=experience]{background:var(--cream) repeating-linear-gradient(90deg,transparent 0 119px,rgba(20,71,36,.05) 119px 120px)}
+  .page[data-page=contact]{display:none}
+  .page[data-page=contact].on{display:flex;flex-direction:column;justify-content:center}
+  .page[data-page=contact] > p{color:var(--ink)}
+  .crumb{display:inline-flex;align-items:center;min-height:44px;margin-bottom:18px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 14px/1 var(--ui);color:var(--ink);text-decoration:none}
+  .crumb:hover{background:var(--sun)}
+  .band .crumb{border-color:var(--lime)}
+  .contact .crumb{align-self:center}
+  .pager{display:grid;grid-template-columns:1fr 2fr;gap:14px;margin-top:56px;text-align:left}
+  .pager a{display:grid;gap:6px;padding:20px 24px;border:2.5px solid var(--ink);border-radius:22px;background:#fff;box-shadow:0 6px 0 var(--ink);font:400 clamp(26px,3.4vw,44px)/1 var(--cond);text-transform:uppercase;color:var(--ink);text-decoration:none;transition:translate .15s,box-shadow .15s}
+  .pager a:hover{translate:0 3px;box-shadow:0 3px 0 var(--ink)}
+  .pager .next{background:var(--lime);text-align:right}
+  .contact .pager .next{background:#fff}
+  .pager small{font:700 13px/1 var(--ui);text-transform:none;color:#4d6355}
+  .wipe{position:fixed;inset:0;z-index:60;display:grid;place-content:center;gap:10px;text-align:center;background:var(--forest);transform:translateY(101%);pointer-events:none;border-radius:28px 28px 0 0}
+  .wipe b{font:400 clamp(64px,13vw,180px)/.85 var(--cond);text-transform:uppercase;color:var(--lime)}
+  .wipe span{font:700 14px/1 var(--ui);color:#cfe0c8}
+  .pick{opacity:0;background:var(--lime);color:var(--ink)}
+  .show .pick{opacity:1}
+  .tabs{position:fixed;z-index:55;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;padding:6px;border-radius:999px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);box-shadow:0 10px 30px -12px rgba(16,40,26,.45)}
+  .tabs a{flex:1;display:grid;place-items:center;min-height:44px;border-radius:999px;font:700 12.5px/1 var(--ui);color:var(--ink);text-decoration:none}
+  .tabs a[aria-current=page]{background:var(--forest);color:var(--cream)}
+  @media(min-width:800px){.tabs{display:none}}
+  @media(max-width:799px){.hint{bottom:76px}.pages .sec{padding-bottom:96px}.pager{grid-template-columns:1fr}}
+
+  /* Pages live inside the stadium: transparent overlay, content column on the left, mascot on the right */
+  .pages{background:transparent}
+  .pages.on::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(251,247,236,.6),rgba(251,247,236,.15) 60%,transparent 75%)}
+  .pages .sec,.pages .sec.band,.pages .sec.band2,.page[data-page=experience],.page[data-page=contact]{background:transparent}
+  @media(min-width:800px){.pages .sec,.pages .sec.band,.pages .sec.band2{padding-right:calc(max(16px,50% - 600px) + 34%);padding-left:max(16px,calc(50% - 600px))}
+    .pages .card.big,.pages .card.dark:not(.ipb){grid-template-columns:1fr!important}.pages .card.big.proj .bw{order:0!important}
+    .pages .bento{grid-template-columns:repeat(4,1fr)}.pages .bento .ipb{grid-column:span 4;grid-row:auto}.pages .bento>:nth-child(n+2){grid-column:span 2}}
+  @media(max-width:799px){.pages .sec{padding-top:48svh}}
+  .pages .sh{display:grid;justify-items:start;gap:10px}
+  .pages .sh p{margin:0;padding:12px 18px;border:2px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+  .pages .band .sh p a{color:var(--forest)}
+  .pages .band .sh h2{color:var(--lime)}
+  .pages .subh{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--lime)}
+  .pages .posts{padding:22px;border:2.5px solid var(--ink);border-radius:26px;background:var(--forest);box-shadow:0 7px 0 var(--ink)}
+  .page[data-page=contact].on{justify-content:flex-start}
+  .ccard{justify-items:center;text-align:center;max-width:760px;margin:0 auto;padding:36px 28px}
+  .ccard h2{margin-bottom:4px}.ccard > p{max-width:52ch;font-size:18px;color:#4d6355}
+  .say{position:absolute;z-index:5;left:0;top:0;translate:-50% -100%;max-width:230px;padding:12px 16px;border:2.5px solid var(--ink);border-radius:20px;background:#fff;font:700 15px/1.3 var(--ui);color:var(--ink);box-shadow:0 5px 0 var(--ink);opacity:0;scale:.6;transition:opacity .25s,scale .35s cubic-bezier(.34,1.7,.64,1);pointer-events:none}
+  .say::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;translate:-50% 0;rotate:45deg;background:#fff;border:solid var(--ink);border-width:0 2.5px 2.5px 0}
+  .say.on{opacity:1;scale:1}
+  @media(max-width:700px){.label small{display:none}}
+  .contact .mail{font-size:clamp(19px,5.4vw,46px)}
+  @media(max-width:799px){.say{font-size:13px;max-width:180px}}
+
+  /* About page */
+  .intro{display:grid;gap:30px;align-items:center;margin-bottom:10px}
+  @media(min-width:1000px){.intro{grid-template-columns:300px 1fr}}
+  .polaroid{position:relative;justify-self:center;width:min(300px,80%);padding:14px 14px 0;background:#fff;border:2.5px solid var(--ink);border-radius:10px;box-shadow:0 8px 0 var(--ink);rotate:-3deg}
+  .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:#eef5e6}
+  .polaroid figcaption{padding:12px 0 16px;text-align:center;font:italic 400 26px/1 "Instrument Serif",serif}
+  .tape{position:absolute;top:-14px;left:50%;width:120px;height:30px;translate:-50% 0;rotate:4deg;background:repeating-linear-gradient(45deg,#ffd34d 0 10px,#ffe58a 10px 20px);opacity:.92}
+  .big-h{font:400 clamp(44px,6vw,80px)/.92 var(--cond);text-transform:uppercase;color:#fff;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
+  .big-h .hl{color:var(--lime)}
+  .lead2{margin:16px 0 0;padding:16px 20px;border:2px solid var(--ink);border-radius:18px;background:#fff;font-size:17px;line-height:1.55;box-shadow:0 4px 0 var(--ink)}
+  .stickers{display:flex;flex-wrap:wrap;gap:16px;list-style:none;padding:0;margin:22px 0 0}
+  .st{display:grid;place-content:center;width:132px;height:132px;text-align:center;font:700 12px/1.2 var(--ui);padding:14px}
+  .st b{display:block;font:400 40px/1 var(--cond)}
+  .burst{background:var(--sun);clip-path:polygon(50% 0,61% 12%,76% 6%,80% 22%,95% 25%,89% 40%,100% 50%,89% 60%,95% 75%,80% 78%,76% 94%,61% 88%,50% 100%,39% 88%,24% 94%,20% 78%,5% 75%,11% 60%,0 50%,11% 40%,5% 25%,20% 22%,24% 6%,39% 12%);rotate:-6deg}
+  .circle{border-radius:50%;background:var(--forest);color:var(--cream)}.circle b{color:var(--lime)}
+  .blob{border-radius:42% 58% 55% 45%/50% 40% 60% 50%;background:var(--lime);rotate:5deg}
+  .sub-h{margin:56px 0 18px;font:400 clamp(34px,4.4vw,56px)/.95 var(--cond);text-transform:uppercase;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
+  .skills{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .sk{position:relative;display:grid;gap:10px;align-content:start;padding:24px;border:2.5px solid var(--ink);border-radius:24px;box-shadow:0 7px 0 var(--ink)}
+  .sk h3{font:800 24px/1.1 var(--ui)}.sk p{font-size:15px;line-height:1.5}
+  .sk.forest{background:var(--forest);color:var(--cream)}.sk.lime{background:var(--lime)}.sk.sun{background:var(--sun)}
+  .ico{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+  .ic{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .mini{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:auto;font-size:12px;font-weight:700}
+  .mini li{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--ink)}
+  .sk.forest .mini li{background:rgba(255,255,255,.14);color:var(--cream)}
+  .mini .lg{width:24px;height:24px;border:0;box-shadow:none;border-radius:50%;padding:4px;background:transparent}
+  .tool-h{margin:30px 0 12px;display:inline-block;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--lime);font:800 18px/1 var(--ui)}
+  .tools{display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0;margin:0}
+  .tools li{display:grid;justify-items:center;gap:8px;width:116px;padding:14px 8px 12px;border:2.5px solid var(--ink);border-radius:18px;background:#fff;box-shadow:0 5px 0 var(--ink);font:700 13px/1.2 var(--ui);text-align:center;transition:rotate .2s,translate .2s}
+  .tools li:nth-child(odd){rotate:-2deg}.tools li:nth-child(even){rotate:1.5deg}
+  .tools li:hover{rotate:0deg;translate:0 -4px}
+  .lg{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;color:var(--c)}
+  .lg svg{width:100%;height:100%;fill:currentColor}
+  .tools .lg{padding:6px}
+  .lg b{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--ink);color:#fff;font:800 18px/1 var(--ui)}
+  .langs{margin-top:24px;display:inline-block;padding:12px 18px;border:2px solid var(--ink);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--ink)}
+  .about .bento{margin-top:0}
+  /* Work tabs */
+  .tabbar{display:flex;flex-wrap:wrap;gap:8px;padding-left:22px}
+  .tb{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px;border:2.5px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;font:800 16px/1 var(--ui);color:var(--ink);cursor:pointer;translate:0 6px;transition:translate .2s}
+  .tb .ic{width:22px;height:22px}
+  .tb[aria-selected=true]{translate:0 2.5px;z-index:1}
+  .tb[aria-selected=false]{filter:saturate(.75) brightness(.96)}
+  .tb:focus-visible,.crumb:focus-visible,.pager a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+  .forest.tb,.panel.forest{background:var(--forest);color:var(--cream)}.forest.tb .ic{stroke:var(--cream)}
+  .lime.tb,.panel.lime{background:var(--lime)}.sun.tb,.panel.sun{background:var(--sun)}.coral.tb,.panel.coral{background:#ff8f80}
+  .panel{position:relative;padding:24px;border:2.5px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink)}
+  .panel .pl{margin:0 0 16px;font-weight:600}.panel.forest a{color:var(--lime)}
+  .pages .panel .posts{padding:6px 2px 10px;border:0;box-shadow:none;background:transparent}
+  .panel .card{box-shadow:0 6px 0 var(--ink)}
+  .vids{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:start}
+  .vcard{display:grid;gap:8px;padding:14px;border:2.5px solid var(--ink);border-radius:20px;background:#fff;box-shadow:0 5px 0 var(--ink)}
+  .vcard h3{font:800 17px/1.2 var(--ui)}.vcard p{font-size:14px;line-height:1.45}
+  .vm{border-radius:12px;overflow:hidden;background:#07140c}.vm video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#07140c}
+  .vcard.tall .vm video{aspect-ratio:9/16;max-height:420px}
+  .photos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .photos figure{padding:10px 10px 0;background:#fff;border:2.5px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink)}
+  .photos figure:nth-child(1){rotate:-1.5deg}.photos figure:nth-child(2){rotate:1.5deg}
+  .photos img{display:block;width:100%;border-radius:6px}
+  .photos figcaption{padding:10px 2px 12px;font:italic 400 22px/1 "Instrument Serif",serif;text-align:center}
+  .contact .ccard{margin:0;max-width:none}
   .fallback{display:none;position:absolute;inset:0;place-items:center;font-weight:700}
   .no-webgl .fallback{display:grid}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<nav class="top"><b>Ahmad Fajri</b><div class="links"><a href="#experience">Experience</a><a href="#content">Content</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#contact">Contact</a></div><a class="pill" href="resume.pdf" download="CV_Ahmad_Fajri.pdf">Download CV</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-davinci" viewBox="0 0 24 24"><path d="M17.621 0 5.977.004c-1.37 0-2.756.345-3.762 1.11a4.925 4.925 0 0 0-1.61 2.003C.233 3.93 0 5.02 0 5.951l.012 12.2c.002 1.604.479 3.057 1.461 4.112.984 1.056 2.462 1.683 4.331 1.691L16.856 24c1.26.005 3.095-.036 4.303-.714 1.075-.605 2.025-1.556 2.497-2.984.278-.84.345-2.084.344-3.147l-.021-11.13c-.002-.888-.15-2.023-.547-2.934-.425-.976-1.181-1.815-2.322-2.425C20.353.26 19.123 0 17.622 0zm0 .93c1.378 0 2.538.295 3.04.565.977.523 1.544 1.166 1.889 1.96.315.721.47 1.793.473 2.572l.018 11.13c.002 1.013-.097 2.257-.298 2.86-.396 1.202-1.146 1.946-2.063 2.462-.814.457-2.612.593-3.82.588l-11.05-.044c-1.657-.007-2.832-.534-3.626-1.386-.792-.851-1.212-2.06-1.212-3.485L.999 5.95c0-.829.196-1.827.474-2.437.345-.757.75-1.207 1.365-1.674C3.585 1.27 4.868.97 6.08.97zm-5.66 3.423c-1.976.089-3.204 1.658-3.214 3.29.019 1.443 1.635 3.481 2.884 4.53.12.099.154.109.33.18.062.025.198-.047.327-.135.36-.245.993-.947 1.648-1.738a7.67 7.67 0 0 0 1.031-1.683c.409-.89.261-1.599.235-1.888a3.983 3.983 0 0 0-.99-1.692 3.36 3.36 0 0 0-2.251-.864zm4.172 7.922a10.185 10.185 0 0 0-3.244.61c-.15.058-.26.1-.374.17-.057.036-.11.135-.105.292.017.433.29 1.278.624 2.27.384 1.135 1.066 2.27 1.844 2.74a3.23 3.23 0 0 0 2.53.342c.832-.243 1.595-.868 1.962-1.546.986-1.818.19-3.548-1.121-4.417-.447-.296-1.133-.445-1.89-.46-.074 0-.15-.002-.226-.001zm-8.432.038a6.201 6.201 0 0 0-.752.047c-.596.078-.932.273-1.29.51a3.177 3.177 0 0 0-1.365 1.979c-.075.552-.086 1.053.033 1.507.433 1.389 1.326 2.222 2.847 2.452.636.028 1.37-.063 1.99-.45 1.269-.782 2.08-3.17 2.412-4.742.053-.176.035-.357-.013-.42-.005-.067-.044-.113-.19-.183-.398-.192-1.32-.417-2.375-.6a7.68 7.68 0 0 0-1.297-.1z"/></symbol><symbol id="i-js" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></symbol><symbol id="i-canva" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM6.962 7.68c.754 0 1.337.549 1.405 1.2.069.583-.171 1.097-.822 1.406-.343.171-.48.172-.549.069-.034-.069 0-.137.069-.206.617-.514.617-.926.548-1.508-.034-.378-.308-.618-.583-.618-1.2 0-2.914 2.674-2.674 4.629.103.754.549 1.646 1.509 1.646.308 0 .65-.103.96-.24.5-.264.799-.47 1.097-.8-.073-.885.704-2.046 1.851-2.046.515 0 .926.205.96.583.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378-.035-.206-.24-.274-.446-.274-.72 0-1.131.994-1.029 1.611.035.275.172.549.447.549.205 0 .514-.31.617-.755.068-.308.343-.514.583-.514.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651 0 .069.034.171.17.171.092 0 .436-.18.777-.459.117-.59.253-1.298.253-1.357.034-.24.137-.48.617-.48.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994.172 0 .309.102.309.274 0 .103 0 .274-.069.446-.137.377-.309.96-.412 1.474 0 .137.035.274.207.274.171 0 .685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202 0-.411.035-.754.104-.994.068-.274.411-.514.617-.514.103 0 .205.069.205.171 0 .035 0 .103-.034.137-.137.446-.24.857-.24 1.269 0 .24.034.582.102.788 0 .034.035.069.07.069.068 0 .548-.445.89-1.028-.308-.206-.48-.549-.48-.96 0-.72.446-1.097.858-1.097.343 0 .617.24.617.72 0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24.293.293 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74.48 0 .924.205.959.582.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172 0-.137.309-.068.274-.376-.034-.206-.24-.275-.446-.275-.686 0-1.13.891-1.028 1.611.034.275.171.583.445.583.206 0 .515-.308.652-.754.068-.274.343-.514.583-.514.103 0 .17.034.205.171 0 .069 0 .206-.137.652-.17.308-.171.48-.137.617.034.274.171.48.309.583.034.034.068.102.068.102 0 .069-.034.138-.137.138-.034 0-.068 0-.103-.035-.514-.205-.72-.548-.789-.891-.205.24-.445.377-.72.377-.445 0-.89-.411-.96-.926a1.609 1.609 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.896.896 0 0 1-.377.104c-.068 0-.171-.035-.205-.104-.095-.152-.156-.392-.193-.667-.481.527-1.145.805-1.453.805-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508-.308 0-.48-.172-.514-.412-.206.274-.445.412-.754.412-.352 0-.696-.24-.862-.593-.244.275-.523.553-.852.764-.48.309-1.028.549-1.68.549-.582 0-1.097-.309-1.371-.583-.412-.377-.651-.96-.686-1.509-.205-1.68.823-3.84 2.4-4.8.378-.205.755-.343 1.132-.343zm9.77 3.291c-.104 0-.172.172-.172.343 0 .274.137.583.309.755a1.74 1.74 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z"/></symbol><symbol id="i-premiere" viewBox="0 0 24 24"><path d="M10.15 8.42a2.93 2.93 0 00-1.18-.2 13.9 13.9 0 00-1.09.02v3.36l.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03a1.45 1.45 0 00-.93-1.46zM19.75.3H4.25A4.25 4.25 0 000 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.09 11.65c-.4.56-.96.98-1.61 1.22-.68.25-1.43.34-2.25.34l-.5-.01-.43-.01v3.21a.12.12 0 01-.11.14H5.82c-.08 0-.12-.04-.12-.13V6.42c0-.07.03-.11.1-.11l.56-.01.76-.02.87-.02.91-.01c.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.15.42.23.85.23 1.3 0 .86-.2 1.57-.6 2.13zm6.82-3.15v1.95c0 .08-.05.11-.16.11a4.35 4.35 0 00-1.92.37c-.19.09-.37.21-.51.37v5.1c0 .1-.04.14-.13.14h-1.97a.14.14 0 01-.16-.12v-5.58l-.01-.75-.02-.78c0-.23-.02-.45-.04-.68a.1.1 0 01.07-.11h1.78c.1 0 .18.07.2.16a3.03 3.03 0 01.13.92c.3-.35.67-.64 1.08-.86a3.1 3.1 0 011.52-.39c.07-.01.13.04.14.11v.04z"/></symbol><symbol id="i-picsart" viewBox="0 0 24 24"><path d="M11.999 0h-.012c-2.21 0-4.3.863-5.888 2.432-.15.148-.428.458-.428.458-.096.11-.188.22-.276.334l-.036.047a8.683 8.683 0 0 0-1.836 5.016v15.41a.32.32 0 0 0 .05.17.304.304 0 0 0 .254.133h2.881a.303.303 0 0 0 .305-.304v-7.843c0-.054.037-.08.053-.087a.1.1 0 0 1 .104.008 8.293 8.293 0 0 0 4.815 1.525c1.32 0 2.547-.305 3.68-.86 2.847-1.392 4.812-4.356 4.812-7.793 0-4.78-3.796-8.645-8.478-8.645zm-.013 13.994c-2.841 0-5.152-2.396-5.152-5.34 0-2.946 2.31-5.342 5.152-5.342 2.841 0 5.152 2.396 5.152 5.341 0 2.945-2.31 5.341-5.152 5.341z"/></symbol><symbol id="i-notion" viewBox="0 0 24 24"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></symbol><symbol id="i-sheets" viewBox="0 0 24 24"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></symbol><symbol id="i-openai" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol><symbol id="i-claude" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol><symbol id="i-python" viewBox="0 0 24 24"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-meta" viewBox="0 0 24 24"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-google" viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></symbol><symbol id="i-nextjs" viewBox="0 0 24 24"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></symbol><symbol id="i-react" viewBox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></symbol><symbol id="i-ts" viewBox="0 0 24 24"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></symbol><symbol id="i-supabase" viewBox="0 0 24 24"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></symbol><symbol id="i-cloudflare" viewBox="0 0 24 24"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></symbol></svg>
+<nav class="top"><a class="logo" href="#">Ahmad Fajri</a><div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#contact">Contact</a></div><a class="pill" href="resume.pdf" download="CV_Ahmad_Fajri.pdf">Download CV</a></nav>
 
+<nav class="tabs" aria-label="Pages"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+<div class="wipe" id="wipe" aria-hidden="true"><b id="wipeT"></b><span>Ahmad Fajri</span></div>
 <section class="track" aria-label="Intro">
   <div class="stage" id="stage">
     <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
@@ -160,17 +285,60 @@
       <h1 class="name"><span>Ahmad</span> <span>Fajri</span></h1>
       <p class="tag">KOL marketing and social media for F&amp;B brands, and <em>community events</em>.</p>
     </div>
+    <a class="label" data-k="pad" href="#about">About<small>Skills, tools and education</small></a>
     <a class="label" data-k="ball" href="#experience">Experience<small>52 Group · Kita Bahagia · GPB</small></a>
-    <a class="label" data-k="clap" href="#content">Content<small>GPB posts and reels</small></a>
-    <a class="label" data-k="phones" href="#projects">Projects<small>balamfutsal.id · kitabahagia.id</small></a>
-    <a class="label" data-k="pad" href="#awards">Awards<small>IPB · Meta certificate · 2 awards</small></a>
+    <a class="label" data-k="clap" href="#work">Work<small>Social media · websites · video · photo</small></a>
+    <a class="label" data-k="phones" href="#contact">Contact<small>Email · WhatsApp · LinkedIn</small></a>
     <p class="hint" id="hint">Scroll down ↓</p>
+    <p class="hint pick" id="pick">Click an object to open its page</p>
     <p class="goal" id="goal">GOAL!</p>
+    <p class="say" id="say" aria-hidden="true"></p>
     <p class="fallback">This part needs WebGL.</p>
   </div>
 </section>
-<main>
-<section id="experience" class="sec">
+<div class="pages" id="pages">
+<section class="page sec about" data-page="about" aria-label="About">
+  <a class="crumb" href="#">← Back to the stadium</a>
+  <div class="intro">
+    <figure class="polaroid"><span class="tape"></span><img src="img/profile.webp" alt="Portrait of Ahmad Fajri" /><figcaption>Hi, I&rsquo;m Fajri!</figcaption></figure>
+    <div>
+      <h2 class="big-h">Social media and <span class="hl">events</span></h2>
+      <p class="lead2">I&rsquo;m Ahmad Fajri, a Physics student at IPB University. I work on KOL marketing and social media for F&amp;B brands, and run community events. Open to Social Media and Event roles, available now, full-time on-site.</p>
+      <ul class="stickers">
+        <li class="st burst"><b>200+</b>KOLs in my database</li>
+        <li class="st circle"><b>84.4K</b>views in 30 days</li>
+        <li class="st blob"><b>6</b>community programs</li>
+      </ul>
+    </div>
+  </div>
+  <h2 class="sub-h">What I&rsquo;m good at</h2>
+  <div class="skills">
+    <article class="sk forest"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><h3>Social media</h3><p>Content planning and calendars, KOL outreach and rate card checks, captions, short-form video, graphic design, trend research and basic paid ads.</p><ul class="mini"><li><span class="lg" style="--c:#fff"><svg aria-hidden="true"><use href="#i-instagram"/></svg></span>Instagram</li><li><span class="lg" style="--c:#fff"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></span>TikTok</li><li><span class="lg" style="--c:#fff"><svg aria-hidden="true"><use href="#i-meta"/></svg></span>Meta</li></ul></article>
+    <article class="sk lime"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><h3>Events</h3><p>Event concept and program design, budgeting (RAB), vendor and partner coordination, on-ground logistics and event documentation.</p><ul class="mini"><li><span class="lg" style="--c:var(--ink)"><svg aria-hidden="true"><use href="#i-notion"/></svg></span>Notion</li><li><span class="lg" style="--c:#1e7e3c"><svg aria-hidden="true"><use href="#i-sheets"/></svg></span>Google Sheets</li></ul></article>
+    <article class="sk sun"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><h3>Websites</h3><p>From design to deploy: booking flows, admin pages, QRIS payments and automated certificates, for a paying client and my own community.</p><ul class="mini"><li><span class="lg" style="--c:var(--ink)"><svg aria-hidden="true"><use href="#i-nextjs"/></svg></span>Next.js</li><li><span class="lg" style="--c:#087ea4"><svg aria-hidden="true"><use href="#i-react"/></svg></span>React</li><li><span class="lg" style="--c:#1f8a5a"><svg aria-hidden="true"><use href="#i-supabase"/></svg></span>Supabase</li></ul></article>
+  </div>
+  <h3 class="tool-h">Tools</h3>
+  <ul class="tools"><li><span class="lg" style="--c:#00C4CC"><svg aria-hidden="true"><use href="#i-canva"/></svg></span>Canva</li><li><span class="lg" style="--c:var(--ink)"><b>Cc</b></span>CapCut</li><li><span class="lg" style="--c:#9999FF"><svg aria-hidden="true"><use href="#i-premiere"/></svg></span>Premiere Pro</li><li><span class="lg" style="--c:#233a51"><svg aria-hidden="true"><use href="#i-davinci"/></svg></span>DaVinci Resolve</li><li><span class="lg" style="--c:#C209C1"><svg aria-hidden="true"><use href="#i-picsart"/></svg></span>Picsart</li><li><span class="lg" style="--c:var(--ink)"><svg aria-hidden="true"><use href="#i-notion"/></svg></span>Notion</li><li><span class="lg" style="--c:#34A853"><svg aria-hidden="true"><use href="#i-sheets"/></svg></span>Google Sheets</li><li><span class="lg" style="--c:var(--ink)"><b>Of</b></span>Microsoft Office</li><li><span class="lg" style="--c:var(--ink)"><svg aria-hidden="true"><use href="#i-openai"/></svg></span>ChatGPT</li><li><span class="lg" style="--c:#D97757"><svg aria-hidden="true"><use href="#i-claude"/></svg></span>Claude</li></ul>
+  <h3 class="tool-h">Platforms</h3>
+  <ul class="tools"><li><span class="lg" style="--c:#FF0069"><svg aria-hidden="true"><use href="#i-instagram"/></svg></span>Instagram Insights</li><li><span class="lg" style="--c:var(--ink)"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></span>TikTok Studio</li><li><span class="lg" style="--c:#0467DF"><svg aria-hidden="true"><use href="#i-meta"/></svg></span>Meta Business Suite</li><li><span class="lg" style="--c:#0467DF"><svg aria-hidden="true"><use href="#i-meta"/></svg></span>Meta Ads Manager (basic)</li><li><span class="lg" style="--c:#4285F4"><svg aria-hidden="true"><use href="#i-google"/></svg></span>Google Trends</li></ul>
+  <h3 class="tool-h">Code</h3>
+  <ul class="tools"><li><span class="lg" style="--c:var(--ink)"><svg aria-hidden="true"><use href="#i-nextjs"/></svg></span>Next.js</li><li><span class="lg" style="--c:#087ea4"><svg aria-hidden="true"><use href="#i-react"/></svg></span>React</li><li><span class="lg" style="--c:#3178C6"><svg aria-hidden="true"><use href="#i-ts"/></svg></span>TypeScript</li><li><span class="lg" style="--c:#d4b800"><svg aria-hidden="true"><use href="#i-js"/></svg></span>JavaScript</li><li><span class="lg" style="--c:#3776AB"><svg aria-hidden="true"><use href="#i-python"/></svg></span>Python (basic)</li><li><span class="lg" style="--c:#3FCF8E"><svg aria-hidden="true"><use href="#i-supabase"/></svg></span>Supabase</li><li><span class="lg" style="--c:#F38020"><svg aria-hidden="true"><use href="#i-cloudflare"/></svg></span>Cloudflare Pages</li></ul>
+  <p class="langs"><b>Languages</b> Indonesian (native) · English (active, spoken and written)</p>
+  <h2 class="sub-h">Education and awards</h2>
+  <div class="bento">
+    <article class="card dark ipb"><p class="tag2">Now studying</p><h3 class="huge">IPB University</h3><p>Undergraduate, Physics · 2024 – 2028 (expected)</p></article>
+    <article class="card"><p class="tag2">High school final score</p><p class="score">91.30<small>/100</small></p><p>SMAS Kartika I-2 Medan · 2021 – 2024</p></article>
+    <article class="card sun"><p class="tag2">Certificate · Oct 2026</p><h3>Introduction to Social Media Marketing</h3><p>Meta, via Coursera · <a href="https://coursera.org/verify/SHZWTNZSU5Q8" target="_blank" rel="noreferrer">Verify</a></p></article>
+    <article class="card"><p class="tag2">Award · 2025</p><p class="word">Finalist</p><p>Paper Competition, PRESENT X TAZKIA JUARA</p></article>
+    <article class="card lime"><p class="tag2">Award · 2023</p><p class="word">Winner</p><p>Mobile Legends: Bang Bang Competition, Festival Pelajar Nusantara by RRI Medan</p></article>
+  </div>
+
+  
+  <nav class="pager"><a class="prev" href="#"><small>Previous</small>Stadium</a><a class="next" href="#experience"><small>Next</small>Experience →</a></nav>
+</section>
+
+<section class="page sec" data-page="experience" aria-label="Experience">
+  <a class="crumb" href="#">← Back to the stadium</a>
   <header class="sh"><h2>Experience</h2><p>Social media, KOL marketing and community programs, from Oct 2025 to now.</p></header>
   <article class="card big">
     <div class="num-side"><b>200+</b><span>KOLs in the database I kept for two F&amp;B brands</span><ul class="chips"><li>Instagram</li><li>TikTok</li><li>Lemon8</li></ul></div>
@@ -202,7 +370,7 @@
       <h3>Event Staff (Concept) &amp; Web Developer</h3>
       <p class="meta">Feb 2026 to now</p>
       <dl class="nums sm"><div><dt>6</dt><dd>programs designed</dd></div><div><dt>2</dt><dd>led as Project Leader</dd></div><div><dt>100+</dt><dd>participants, committee and vendors</dd></div></dl>
-      <p>I also built and run the community&rsquo;s website, <a href="#projects">kitabahagia.id</a>.</p>
+      <p>I also built and run the community&rsquo;s website, <a href="#work">kitabahagia.id</a>.</p>
     </article>
     <article class="card">
       <p class="tag2">Gerakan Pendidikan Berdampak · South Tangerang</p>
@@ -219,10 +387,20 @@
     <li><span>Oct – Nov 2025</span><b>Mentoring Staff</b><em>Physics Gathering, Bogor · bonding activities between Class 61 and 62</em></li>
     <li><span>2025</span><b>Volunteer</b><em>Orphanage teaching, educational trips and environmental conservation</em></li>
   </ul>
+
+  <nav class="pager"><a class="prev" href="#about"><small>Previous</small>About</a><a class="next" href="#work"><small>Next</small>Work →</a></nav>
 </section>
 
-<section id="content" class="sec band">
-  <header class="sh"><h2>Content</h2><p>Posts and reels from <a href="https://www.instagram.com/gerakanpendidikanberdampak/" target="_blank" rel="noreferrer">@gerakanpendidikanberdampak</a>, the account I ran at GPB.</p></header>
+<section class="page sec work" data-page="work" aria-label="Work">
+  <a class="crumb" href="#">← Back to the stadium</a>
+  <header class="sh"><h2>Work</h2><p>Sorted by type: social media, websites, video and photo.</p></header>
+  <div class="tabbar" role="tablist" aria-label="Type of work">
+    <button type="button" role="tab" id="t-social" aria-controls="w-social" aria-selected="true" class="tb forest"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg>Social media</button>
+    <button type="button" role="tab" id="t-web" aria-controls="w-web" aria-selected="false" class="tb lime"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>Websites</button>
+    <button type="button" role="tab" id="t-video" aria-controls="w-video" aria-selected="false" class="tb sun"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>Video</button>
+    <button type="button" role="tab" id="t-photo" aria-controls="w-photo" aria-selected="false" class="tb coral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h4l2-3h5l2 3h4v11h-17z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo</button>
+  </div>
+  <div class="panel forest" role="tabpanel" id="w-social" aria-labelledby="t-social"><p class="pl">Posts and reels from <a href="https://www.instagram.com/gerakanpendidikanberdampak/" target="_blank" rel="noreferrer">@gerakanpendidikanberdampak</a>, the account I ran at GPB.</p>
   <div class="posts">
     <figure><div class="ph"><video controls preload="none" playsinline poster="img/content/recap-reel-poster.webp"><source src="img/content/recap-reel.mp4" type="video/mp4" /></video></div><figcaption><b>Reel</b> Recap of a volunteer program day</figcaption></figure>
     <figure><div class="ph"><img src="img/content/volunteer-call-thumb.webp" alt="Volunteer-call flyer for GPB Batch 3" loading="lazy" /></div><figcaption><b>Flyer</b> Volunteer call for Batch 3</figcaption></figure>
@@ -230,11 +408,8 @@
     <figure><div class="ph"><img src="img/content/soft-news-thumb.webp" alt="Quote post inviting support for children's growth" loading="lazy" /></div><figcaption><b>Quote post</b> Support for children&rsquo;s growth</figcaption></figure>
     <figure><div class="ph"><img src="img/content/feed-grid-thumb.webp" alt="GPB Instagram feed grid" loading="lazy" /></div><figcaption><b>Feed</b> Reels up to 1.8K views each</figcaption></figure>
     <figure><div class="ph"><img src="img/content/profile-thumb.webp" alt="GPB Instagram profile with 683 followers" loading="lazy" /></div><figcaption><b>Account</b> 683 followers, 84.4K views in 30 days</figcaption></figure>
-  </div>
-</section>
-
-<section id="projects" class="sec">
-  <header class="sh"><h2>Projects</h2><p>Two websites I built, plus video and photo edits.</p></header>
+  </div></div>
+  <div class="panel lime" role="tabpanel" id="w-web" aria-labelledby="t-web" hidden>
   <article class="card big proj">
     <a class="bw" href="https://balamfutsal.id/" target="_blank" rel="noreferrer"><span class="bar"><i></i><i></i><i></i><span>balamfutsal.id</span></span><img src="img/projects/balamfutsal-web-thumb.webp" alt="Home page of balamfutsal.id" loading="lazy" /></a>
     <div>
@@ -254,35 +429,25 @@
       <p>The website for Kita Bahagia. Visitors browse the programs, check the schedule and sign up as volunteers. The concept and design are mine.</p>
       <dl class="nums sm"><div><dt>20</dt><dd>pages</dd></div><div><dt>QRIS</dt><dd>payments</dd></div><div><dt>Auto</dt><dd>certificates and check-in</dd></div></dl>
     </div>
-  </article>
-  <h3 class="subh">Video and photo editing</h3>
-  <div class="edits">
-    <figure><img src="img/projects/duta-ipb-video-poster.webp" alt="" loading="lazy" /><figcaption><b>Duta IPB profile video</b>Edit and subtitles · CapCut · 2025</figcaption></figure>
-    <figure><img src="img/projects/glukodiab-video-poster.webp" alt="" loading="lazy" /><figcaption><b>Duta IPB product video</b>Edit and captions · CapCut · 2025</figcaption></figure>
-    <figure><img src="img/projects/assignment-video-poster.webp" alt="" loading="lazy" /><figcaption><b>Class assignment video</b>Edit · CapCut</figcaption></figure>
-    <figure><img src="img/projects/photo-edit-1-thumb.webp" alt="" loading="lazy" /><figcaption><b>Campus photos for a competition</b>Photo editing · Picsart · 2026</figcaption></figure>
-  </div>
+  </article></div>
+  <div class="panel sun" role="tabpanel" id="w-video" aria-labelledby="t-video" hidden><p class="pl">Edits I made for friends&rsquo; projects.</p><div class="vids"><article class="vcard"><div class="vm"><video controls preload="none" playsinline poster="img/projects/duta-ipb-video-poster.webp"><source src="img/projects/duta-ipb-video.mp4" type="video/mp4" /></video></div><h3>Duta IPB profile video</h3><p class="meta">Edit and subtitles · CapCut · 2025</p><p>A narrated piece for a friend&rsquo;s Duta IPB profile, under the #IPBinDiversity theme, shot around Monas, Istiqlal and Kota Tua.</p></article><article class="vcard tall"><div class="vm"><video controls preload="none" playsinline poster="img/projects/glukodiab-video-poster.webp"><source src="img/projects/glukodiab-video.mp4" type="video/mp4" /></video></div><h3>Duta IPB product video</h3><p class="meta">Edit and captions · CapCut · 2025</p><p>A vertical video for a friend&rsquo;s Duta IPB project introducing Glukodiab Drink, a sugar-free functional drink.</p></article><article class="vcard"><div class="vm"><video controls preload="none" playsinline poster="img/projects/assignment-video-poster.webp"><source src="img/projects/assignment-video.mp4" type="video/mp4" /></video></div><h3>Conversation video for a class assignment</h3><p class="meta">Edit · CapCut</p><p>A two-person conversation filmed in a meeting room for a friend&rsquo;s class assignment, edited into the final video.</p></article></div></div>
+  <div class="panel coral" role="tabpanel" id="w-photo" aria-labelledby="t-photo" hidden><p class="pl">Two photos of the IPB campus I edited in Picsart and entered in a photo competition in 2026.</p>
+    <div class="photos"><figure><img src="img/projects/photo-edit-1.webp" alt="IPB logo monument on a wet plaza under tall trees, edited in moody tones" loading="lazy" /><figcaption>Moody and rain-soaked</figcaption></figure><figure><img src="img/projects/photo-edit-2.webp" alt="Museum and Gallery of IPB Future under a bright sky, edited with warm colours" loading="lazy" /><figcaption>Warm and bright</figcaption></figure></div></div>
+  <nav class="pager"><a class="prev" href="#experience"><small>Previous</small>Experience</a><a class="next" href="#contact"><small>Next</small>Contact →</a></nav>
 </section>
 
-<section id="awards" class="sec band2">
-  <header class="sh"><h2>Education and awards</h2></header>
-  <div class="bento">
-    <article class="card dark ipb"><p class="tag2">Now studying</p><h3 class="huge">IPB University</h3><p>Undergraduate, Physics · 2024 – 2028 (expected)</p></article>
-    <article class="card"><p class="tag2">High school final score</p><p class="score">91.30<small>/100</small></p><p>SMAS Kartika I-2 Medan · 2021 – 2024</p></article>
-    <article class="card sun"><p class="tag2">Certificate · Oct 2026</p><h3>Introduction to Social Media Marketing</h3><p>Meta, via Coursera · <a href="https://coursera.org/verify/SHZWTNZSU5Q8" target="_blank" rel="noreferrer">Verify</a></p></article>
-    <article class="card"><p class="tag2">Award · 2025</p><p class="word">Finalist</p><p>Paper Competition, PRESENT X TAZKIA JUARA</p></article>
-    <article class="card lime"><p class="tag2">Award · 2023</p><p class="word">Winner</p><p>Mobile Legends: Bang Bang Competition, Festival Pelajar Nusantara by RRI Medan</p></article>
-  </div>
-</section>
-
-<section id="contact" class="sec contact">
+<section class="page sec contact" data-page="contact" aria-label="Contact">
+  <a class="crumb" href="#">← Back to the stadium</a>
+  <div class="card ccard">
   <h2>Let&rsquo;s work together</h2>
   <p>Open to Social Media and Event roles, available now, full-time on-site. Email or WhatsApp reaches me fastest.</p>
   <p class="mail">ahmadfajri2211@gmail.com</p>
   <div class="ctas"><a class="btn lime-b" href="mailto:ahmadfajri2211@gmail.com">Email me</a><a class="btn" href="https://wa.me/6282362330813" target="_blank" rel="noreferrer">WhatsApp +62 823-6233-0813</a><a class="btn" href="https://www.linkedin.com/in/ahmad-fajri-43b877323" target="_blank" rel="noreferrer">LinkedIn</a><a class="btn" href="resume.pdf" download="CV_Ahmad_Fajri.pdf">Download CV</a></div>
   <p class="foot">© 2027 Ahmad Fajri · Depok</p>
+  </div>
+  <nav class="pager"><a class="prev" href="#work"><small>Previous</small>Work</a><a class="next" href="#"><small>Back to</small>the stadium →</a></nav>
 </section>
-</main>
+</div>
 
 <script type="module">
 import * as THREE from "three";
@@ -430,9 +595,37 @@ props.phones = (() => {
     const pad = mesh(new THREE.CylinderGeometry(.28, .28, .06, 32), mat(0xffd34d)); pad.rotation.z = Math.PI / 2; pad.position.set(x - Math.sign(x) * .17, .1, 0); g.add(pad); });
   return g;
 })();
+// faces: googly eyes and a smile turn the objects into mascots
+const eyes = [];
+function eye(r) {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.SphereGeometry(r, 24, 16), mat(0xffffff)));
+  const pu = mesh(new THREE.SphereGeometry(r * .58, 20, 14), mat(0x0d1410)); pu.position.z = r * .52; g.add(pu);
+  const hi = mesh(new THREE.SphereGeometry(r * .17, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); hi.position.set(r * .2, r * .22, r * .98); g.add(hi);
+  eyes.push(g); return g;
+}
+function smile(r, tube = .035) { const m = mesh(new THREE.TorusGeometry(r, tube, 8, 24, Math.PI), mat(0x0d1410)); m.rotation.z = Math.PI; return m; }
+function cheek(x, y, z) { const c = new THREE.Mesh(new THREE.CircleGeometry(.07, 16), new THREE.MeshBasicMaterial({ color: 0xff8f80, transparent: true, opacity: .8 })); c.position.set(x, y, z); return c; }
+{ // controller: face on the top, between the d-pad and the buttons
+  const a = eye(.17), b = eye(.17); a.position.set(-.22, .33, .12); b.position.set(.22, .33, .12);
+  const m = smile(.1, .032); m.position.set(0, .12, .54); props.pad.add(a, b, m);
+}
+{ // ball: face on the front
+  const a = eye(.16), b = eye(.16); a.position.set(-.19, .12, .44); b.position.set(.19, .12, .44); a.rotation.y = -.3; b.rotation.y = .3;
+  const m = smile(.11); m.position.set(0, -.13, .53); props.ball.add(a, b, m);
+}
+{ // clapperboard: face on the slate
+  const a = eye(.15), b = eye(.15); a.position.set(-.28, .22, .12); b.position.set(.28, .22, .12);
+  const m = smile(.12); m.position.set(0, .02, .1); props.clap.add(a, b, m, cheek(-.52, .02, .1), cheek(.52, .02, .1));
+}
+{ // headphones: an eye on each ear cup and a smile under the band
+  const a = eye(.2), b = eye(.2); a.position.set(-.75, .12, .26); b.position.set(.75, .12, .26);
+  const m = smile(.14); m.position.set(0, -.12, .15); props.phones.add(a, b, m);
+}
 const spots = { pad: [-5.6, 1.1, 2.6], ball: [-1.4, .65, 1.4], clap: [2.6, 1.2, -2.2], phones: [6, 1.1, 2.4] };
 Object.entries(props).forEach(([k, o]) => { o.position.set(...spots[k]); o.userData.base = spots[k][1]; world.add(o); });
-props.pad.rotation.set(.35, .4, 0); props.clap.rotation.y = -.35; props.phones.rotation.y = .5;
+props.pad.rotation.set(.35, .4, 0); props.clap.rotation.y = -.35; props.phones.rotation.y = .5; props.ball.rotation.y = .2;
+Object.values(props).forEach((o) => { o.userData.ry = o.rotation.y; });
 
 // soft round shadows under floating props
 Object.values(props).forEach((o) => { const s = new THREE.Mesh(new THREE.CircleGeometry(.7, 32), new THREE.MeshBasicMaterial({ color: 0x10281a, transparent: true, opacity: .18 })); s.rotation.x = -Math.PI / 2; s.position.set(o.position.x, .21, o.position.z); o.userData.shadow = s; world.add(s); });
@@ -468,13 +661,86 @@ canvas.addEventListener("click", (e) => {
   const r = canvas.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mouse, camera);
   if (!kick && ray.intersectObject(props.ball).length) { kick = { t0: performance.now(), from: props.ball.position.clone() }; return; }
-  const go = { clap: "content", phones: "projects", pad: "awards" };
-  for (const k in go) if (ray.intersectObject(props[k], true).length) { document.getElementById(go[k]).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); return; }
+  const go = { clap: "work", phones: "contact", pad: "about" };
+  for (const k in go) if (ray.intersectObject(props[k], true).length) { location.hash = go[k]; return; }
 });
 canvas.addEventListener("pointermove", (e) => {
   const r = canvas.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(mouse, camera); canvas.style.cursor = Object.values(props).some((o) => ray.intersectObject(o, true).length) ? "pointer" : "";
 });
+
+// ---- Pages: camera flies to the object, a green wipe covers the screen, the page slides in ----
+const pagesEl = document.getElementById("pages"), wipe = document.getElementById("wipe"), wipeT = document.getElementById("wipeT"), pick = document.getElementById("pick");
+const NAMES = { about: "About", experience: "Experience", work: "Work", contact: "Contact" };
+const KEY = { about: "pad", experience: "ball", work: "clap", contact: "phones" };
+const curLook = new THREE.Vector3();
+let cam = null, showAll = false, cur = "", busy = false;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const inOut = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const SAY = { about: "About me, my skills and the tools I use.", experience: "Where I've worked, newest first.", work: "My work, sorted by type.", contact: "Email or WhatsApp reaches me fastest." };
+let shift = 0, shiftTo = { x: 0, y: 0 }, parked = "";
+function flyTo(id, dur = 950) {
+  const w = new THREE.Vector3();
+  if (KEY[id]) props[KEY[id]].getWorldPosition(w); else w.set(0, 1, 1.6);
+  const mob = innerWidth < 800;
+  const off = KEY[id] ? new THREE.Vector3(0, 1.7, mob ? 8.4 : 7.4) : new THREE.Vector3(0, 6, 15.5);
+  shiftTo = mob ? { x: 0, y: .17 } : { x: -.29, y: -.04 };
+  cam = { t0: performance.now() - (dur === 1 ? 5 : 0), dur, fromPos: camera.position.clone(), fromLook: curLook.clone(), toPos: w.clone().add(off), toLook: w, key: KEY[id], off };
+  parked = id;
+}
+const sayEl = document.getElementById("say");
+function placeSay() {
+  const on = !!cur && parked && cam && !cam.toPath && performance.now() - cam.t0 > cam.dur;
+  sayEl.classList.toggle("on", !!on); if (!on) return;
+  if (sayEl.dataset.p !== parked) { sayEl.textContent = SAY[parked]; sayEl.dataset.p = parked; }
+  const o = KEY[parked] ? props[KEY[parked]] : props.ball; o.getWorldPosition(v); v.y += KEY[parked] ? 1.05 : 2.2; v.project(camera);
+  sayEl.style.transform = `translate(${(v.x * .5 + .5) * stage.clientWidth}px, ${(-v.y * .5 + .5) * stage.clientHeight}px)`;
+}
+const flyBack = () => { parked = ""; cam = { t0: performance.now(), dur: 1100, fromPos: camera.position.clone(), fromLook: curLook.clone(), toPath: true }; };
+function sweep(el, from, to) {
+  if (reduce) return el.animate([{ opacity: from ? 0 : 1 }, { opacity: from ? 1 : 0 }], { duration: 160, fill: "forwards" }).finished;
+  return el.animate([{ transform: `translateY(${from})`, borderRadius: from === "101%" ? "28px 28px 0 0" : "0" }, { transform: `translateY(${to})`, borderRadius: to === "-101%" ? "0 0 28px 28px" : "0" }], { duration: 520, easing: "cubic-bezier(.7,0,.25,1)", fill: "forwards" }).finished;
+}
+const wipeIn = (txt) => { wipeT.textContent = txt; return reduce ? wipe.animate([{ opacity: 0, transform: "none" }, { opacity: 1, transform: "none" }], { duration: 160, fill: "forwards" }).finished : sweep(wipe, "101%", "0%"); };
+const wipeOut = () => (reduce ? wipe.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "none" }], { duration: 160, fill: "forwards" }).finished : sweep(wipe, "0%", "-101%"));
+function setCurrent(id) {
+  document.querySelectorAll("nav a[href^='#']").forEach((a) => { if (id && a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+}
+function showPage(id) {
+  document.querySelectorAll(".page").forEach((pg) => pg.classList.toggle("on", pg.dataset.page === id));
+  pagesEl.classList.toggle("on", !!id); document.documentElement.classList.toggle("locked", !!id);
+  pagesEl.scrollTop = 0; setCurrent(id);
+  document.title = id ? `${NAMES[id]} · Ahmad Fajri` : "Ahmad Fajri";
+  if (!id || reduce) return;
+  const pg = pagesEl.querySelector(".page.on");
+  [...pg.querySelectorAll(".crumb,.sh,.card,.subh,.others li,.posts figure,.edits figure,.pager,.contact > *")].filter((el) => el.getBoundingClientRect().top < innerHeight * 1.2)
+    .forEach((el, i) => el.animate([{ opacity: 0, transform: "translateY(46px) rotate(1deg)" }, { opacity: 1, transform: "none" }], { duration: 620, delay: 120 + Math.min(i, 8) * 70, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+}
+function toPitch() { scrollTo(0, track.offsetHeight - innerHeight); onScroll(); }
+async function route() {
+  if (busy) return; busy = true;
+  const h = location.hash.slice(1), next = NAMES[h] ? h : "";
+  if (next !== cur) {
+    if (!cur) { toPitch(); if (!reduce) { showAll = true; flyTo(next); await wait(700); } await wipeIn(NAMES[next]); showPage(next); await wipeOut(); }
+    else if (next) { await wipeIn(NAMES[next]); showPage(next); if (!reduce) flyTo(next, 1); await wipeOut(); }
+    else { await wipeIn("Stadium"); showPage(""); scrollTo(0, track.offsetHeight - innerHeight); onScroll(); if (!reduce) flyBack(); await wipeOut(); showAll = false; }
+    cur = next;
+  }
+  busy = false;
+  if ((NAMES[location.hash.slice(1)] ? location.hash.slice(1) : "") !== cur) route();
+}
+// Work tabs
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function pickTab(t) { tabs.forEach((x) => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+  if (!reduce) document.getElementById(t.getAttribute("aria-controls")).animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }); }
+tabs.forEach((t, i) => { t.addEventListener("click", () => pickTab(t)); t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; pickTab(n); n.focus(); } }); });
+addEventListener("hashchange", route); addEventListener("popstate", route);
+// "Back to the stadium" links return to the pitch view with the objects, not the top of the page
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href="#"]'); if (!a || !cur) return;
+  e.preventDefault(); history.pushState(null, "", location.pathname + location.search); route();
+});
+if (NAMES[location.hash.slice(1)]) { cur = location.hash.slice(1); toPitch(); p = 1; showPage(cur); if (!reduce) { showAll = true; flyTo(cur, 1); } }
 
 const clock = new THREE.Clock();
 function frame() {
@@ -483,17 +749,27 @@ function frame() {
   const e = ease(p);
   camera.position.lerpVectors(from.pos, to.pos, e);
   const look = new THREE.Vector3().lerpVectors(from.look, to.look, e);
-  camera.position.x += Math.sin(t * .25) * .6 * e; camera.lookAt(look);
+  camera.position.x += Math.sin(t * .25) * .6 * e;
+  if (cam) {
+    const k = Math.min((performance.now() - cam.t0) / cam.dur, 1), c = inOut(k);
+    if (cam.key) { props[cam.key].getWorldPosition(cam.toLook); cam.toPos.copy(cam.toLook).add(cam.off); }
+    const tp = cam.toPath ? camera.position.clone() : cam.toPos, tl = cam.toPath ? look.clone() : cam.toLook;
+    camera.position.lerpVectors(cam.fromPos, tp, c); look.lerpVectors(cam.fromLook, tl, c);
+    if (k === 1 && cam.toPath) cam = null;
+  }
+  curLook.copy(look); camera.lookAt(look);
+  const want = cam && !cam.toPath ? 1 : 0; shift += (want - shift) * (reduce ? 1 : .06);
+  if (shift > .001) { const W = stage.clientWidth, H = stage.clientHeight; camera.setViewOffset(W, H, shiftTo.x * W * shift, shiftTo.y * H * shift, W, H); } else camera.clearViewOffset();
   world.rotation.y = (1 - e) * .9;
   title.style.opacity = String(Math.max(1 - p * 1.6, 0)); title.style.translate = `-50% ${-p * 120}px`;
   hint.style.opacity = p > .05 ? "0" : "1";
-  stage.classList.toggle("show", p > .7);
+  stage.classList.toggle("show", p > .7 && !cam);
 
   Object.entries(props).forEach(([k, o], i) => {
-    const pop = Math.min(Math.max((p - .45 - i * .08) / .2, 0), 1);
+    const pop = showAll ? 1 : Math.min(Math.max((p - .45 - i * .08) / .2, 0), 1);
     const s = reduce ? 1 : 1 - Math.pow(1 - pop, 3) * 0 + 0; o.scale.setScalar(Math.max(.001, reduce ? 1 : (pop < 1 ? pop * (1 + .3 * Math.sin(pop * Math.PI)) : 1)));
     if (k !== "ball" || !kick) o.position.y = o.userData.base + (reduce ? 0 : Math.sin(t * 1.6 + i) * .15);
-    if (k !== "ball") o.rotation.y += reduce ? 0 : .004;
+    if (!(k === "ball" && kick)) o.rotation.y = o.userData.ry + (reduce ? 0 : Math.sin(t * .7 + i * 1.7) * .3);
     o.userData.shadow.scale.setScalar(Math.max(.001, o.scale.x));
   });
   props.clap.userData.stick.rotation.z = .22 + (reduce ? 0 : Math.max(0, Math.sin(t * 3)) * .25);
@@ -501,12 +777,13 @@ function frame() {
   if (kick) {
     const k = Math.min((performance.now() - kick.t0) / 900, 1);
     props.ball.position.set(kick.from.x + (-9.6 - kick.from.x) * k, kick.from.y + Math.sin(k * Math.PI) * 2.4, kick.from.z * (1 - k));
-    props.ball.rotation.z += .3;
+    props.ball.rotation.z += .3; if (k === 1) props.ball.rotation.z = 0;
     props.ball.userData.shadow.position.set(props.ball.position.x, .21, props.ball.position.z);
     if (k === 1) { goalEl.classList.add("on"); setTimeout(() => goalEl.classList.remove("on"), 1300);
       setTimeout(() => { const hm = props.ball.userData.home; props.ball.position.set(...hm); props.ball.userData.shadow.position.set(hm[0], .21, hm[2]); }, 1400); kick = null; }
   }
-  placeLabels();
+  const bl = (t % 4.2) < .12 ? .12 : 1; eyes.forEach((e) => { e.scale.y = reduce ? 1 : bl; });
+  placeLabels(); placeSay();
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
