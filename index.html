@@ -1018,7 +1018,7 @@ function cheek(x, y, z) { const c = new THREE.Mesh(new THREE.CircleGeometry(.07,
   const a = eye(.2), b = eye(.2); a.position.set(-.75, .12, .26); b.position.set(.75, .12, .26);
   const m = smile(.14); m.position.set(0, -.12, .15); props.phones.add(a, b, m);
 }
-const spots = { pad: [-5.6, 1.1, 2.6], ball: [-1.4, .65, 1.4], clap: [2.6, 1.2, -2.2], phones: [6, 1.1, 2.4] };
+const spots = { pad: [-5.6, 1.1, 2.6], ball: [-1.4, .65, 1.4], clap: [2.35, 1.2, 1.5], phones: [6, 1.1, 2.4] };
 Object.entries(props).forEach(([k, o]) => { o.position.set(...spots[k]); o.userData.base = spots[k][1]; world.add(o); });
 props.pad.rotation.set(.35, .4, 0); props.clap.rotation.y = -.35; props.phones.rotation.y = .5; props.ball.rotation.y = .2;
 Object.values(props).forEach((o) => { o.userData.ry = o.rotation.y; o.userData.rx = o.rotation.x; });
