@@ -222,7 +222,7 @@ def kb(n, kicker="Event"):
 <ul><li>Designed 6 programs and led 2 of them as Project Leader</li><li>Coordinated 100+ participants, committee members and vendors in total</li><li>Built and run the community&rsquo;s website, kitabahagia.id</li></ul>
 <p class="kicker" style="margin-top:8mm">Website</p><h3 style="font-size:14pt;margin-top:2mm">I also built kitabahagia.id</h3>
 <p class="meta">Solo project · Started Aug 2026</p>
-<p style="margin-top:3mm">My concept and design, built step by step through vibe coding. People browse the programs, check the schedule, sign up as volunteers and check their registration status. <a class="link" href="https://kitabahagia.id/">kitabahagia.id</a></p></div>
+<p style="margin-top:3mm">My own concept, design and build. People browse the programs, check the schedule, sign up as volunteers and check their registration status. <a class="link" href="https://kitabahagia.id/">kitabahagia.id</a></p></div>
 <div class="kb"><div class="shot web"><img src="{j('projects/kitabahagia-web')}"/></div><p class="cap">kitabahagia.id: programs, schedule, volunteer stories, partnerships, sign-up and status check</p></div>
 </div>{folio(n, "Kita Bahagia")}</section>'''
 
